@@ -2,30 +2,489 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>§5 Lo scambio e il mercato</title>
+<meta name="viewport" content="width=1920">
+<title>Cap. 1 – Lo scambio e il mercato · Il consumo, il risparmio e l’investimento</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
 <style>
-  html, body { margin: 0; padding: 0; background: #1B2B48; }
-  section {
-    width: 1920px; height: 1080px; box-sizing: border-box;
-    background: #1B2B48; color: #D5DDE8;
-    font-family: 'Nunito Sans', Arial, sans-serif;
-    padding: 128px;
-    display: flex; flex-direction: column; justify-content: center;
-  }
-  p { margin: 0; }
-  .big { font-family: 'Rubik', Arial, sans-serif; font-size: 120px; font-weight: 800; line-height: 1; color: #F2A65A; margin: 0 0 24px; }
-  h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; color: #F6F4EE; margin: 0 0 40px; }
-  .lead { font-size: 36px; line-height: 1.35; color: #F6F4EE; }
-  aside { display: none; }
+section {
+  background: #F6F4EE;
+  color: #3D4A5C;
+  font-family: 'Nunito Sans', Arial, sans-serif;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+section.dark { background: #1B2B48; color: #D5DDE8; }
+section.sand { background: #ECE7DA; }
+section.cover, section.divider { background: #1B2B48; color: #D5DDE8; padding: 128px; justify-content: center; }
+
+p { font-size: 30px; line-height: 1.4; margin: 0; }
+b { color: #1B2B48; }
+.dark b, .cover b, .divider b { color: #F6F4EE; }
+
+.eyebrow { font-size: 24px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #C8531B; margin: 0 0 12px; }
+.dark .eyebrow, .cover .eyebrow, .divider .eyebrow { color: #F2A65A; }
+
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1.05; color: #F6F4EE; margin: 0 0 48px; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; color: #1B2B48; margin: 0 0 40px; }
+.dark h2, .divider h2 { color: #F6F4EE; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 36px; font-weight: 600; line-height: 1.15; color: #1B2B48; margin: 0 0 14px; }
+
+.lead { font-size: 36px; line-height: 1.35; color: #1B2B48; }
+.dark .lead, .cover .lead { color: #F6F4EE; }
+.sub { font-size: 30px; color: #BFCADB; }
+.big { font-family: 'Rubik', Arial, sans-serif; font-size: 120px; font-weight: 800; line-height: 1; color: #F2A65A; margin: 0 0 24px; }
+
+.badge { align-self: flex-start; background: #1B2B48; color: #F6F4EE; font-size: 24px; font-weight: 700; padding: 6px 20px; border-radius: 40px; margin: 0 0 20px; }
+
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.f1 { flex: 1; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.mt { margin-top: 32px; }
+
+.card { flex: 1; background: #FFFDF8; border-radius: 20px; padding: 32px 36px; border-top: 8px solid #C8531B; box-shadow: 0 6px 20px rgba(27,43,72,0.08); }
+.card.teal { border-top: 8px solid #1A6B62; }
+.card.navy { border-top: 8px solid #1B2B48; }
+.card p { font-size: 28px; }
+.card .sm { font-size: 24px; }
+.card .ex-label { font-size: 24px; font-weight: 800; color: #1A6B62; margin: 14px 0 4px; }
+.card .tagline { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #C8531B; margin: 16px 0 0; }
+
+.def { background: #FBE6D6; border-left: 10px solid #C8531B; border-radius: 16px; padding: 28px 40px; }
+.def p { font-size: 36px; line-height: 1.35; color: #1B2B48; }
+.ex { background: #E3F0EC; border-left: 10px solid #1A6B62; border-radius: 16px; padding: 24px 40px; }
+.ex .tag { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #1A6B62; margin: 0 0 6px; }
+.warn { background: #FFF4D6; border-left: 10px solid #B7791F; border-radius: 16px; padding: 24px 40px; }
+.warn .tag { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #8A5A12; margin: 0 0 6px; }
+
+.flow { display: flex; align-items: center; gap: 16px; }
+.step { flex: 1; background: #FFFDF8; border: 3px solid #1B2B48; border-radius: 16px; padding: 22px 16px; text-align: center; }
+.step p { font-size: 28px; font-weight: 700; color: #1B2B48; line-height: 1.25; }
+.step .sm { font-size: 24px; font-weight: 400; color: #3D4A5C; margin-top: 6px; }
+.step.hot { background: #C8531B; border: 3px solid #C8531B; }
+.step.hot p { color: #FFFDF8; }
+.arrow { width: 52px; height: 28px; background: #C8531B; flex: none; }
+
+.pills { display: flex; gap: 20px; }
+.pill { flex: 1; background: #F2A65A; color: #1B2B48; font-family: 'Rubik', Arial, sans-serif; font-size: 30px; font-weight: 700; text-align: center; padding: 22px 10px; border-radius: 60px; }
+
+table.t { width: 100%; font-size: 28px; color: #3D4A5C; font-family: 'Nunito Sans', Arial, sans-serif; }
+table.t th, table.t td { padding: 14px 20px; }
+tr.h { background: #1B2B48; }
+tr.h th { color: #F6F4EE; font-weight: 700; }
+tr.alt { background: #EFEBE0; }
+
+.pyr { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lv { height: 92px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.lv p { font-size: 28px; font-weight: 700; color: #F6F4EE; }
+
+.num { width: 64px; height: 64px; border-radius: 32px; background: #C8531B; display: flex; align-items: center; justify-content: center; flex: none; }
+.num p { font-family: 'Rubik', Arial, sans-serif; font-size: 30px; font-weight: 700; color: #FFFDF8; }
+.li { display: flex; gap: 24px; align-items: center; background: #FFFDF8; border-radius: 16px; padding: 18px 28px; }
+.li p { font-size: 28px; }
+
+ol.q { font-size: 30px; line-height: 1.4; color: #3D4A5C; margin: 0; padding-left: 44px; }
+ol.q li { margin: 0 0 22px; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot p { font-size: 24px; color: #5C6676; }
+.pg::after { content: counter(page); }
+.dark .foot p { color: #BFCADB; }
+
+.barrow { display: flex; align-items: center; gap: 24px; }
+.barlabel { width: 300px; font-size: 28px; font-weight: 700; color: #1B2B48; flex: none; }
+.bartrack { flex: 1; background: #E2DCCD; border-radius: 10px; height: 52px; display: flex; }
+.barfill { height: 52px; border-radius: 10px; background: #C8531B; }
+.barfill.teal { background: #1A6B62; }
+.barval { width: 260px; font-size: 28px; font-weight: 800; color: #1B2B48; flex: none; }
+
+.line { display: flex; justify-content: space-between; gap: 24px; padding: 8px 0; border-bottom: 2px solid #E2DCCD; }
+.line p { font-size: 28px; }
+.line .amt { font-weight: 800; color: #1B2B48; white-space: nowrap; }
+.line.tot { border-bottom: none; padding-top: 14px; }
+.line.tot p { font-weight: 800; color: #C8531B; }
+.fragment { opacity: 0; transition: opacity 400ms ease; }
+.fragment.visible { opacity: 1; }
+
+.rise { animation: rise 600ms ease-out both; }
+.d1 { animation-delay: 120ms; }
+.d2 { animation-delay: 240ms; }
+.d3 { animation-delay: 360ms; }
+.d4 { animation-delay: 480ms; }
+.d5 { animation-delay: 600ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+
+html, body { margin: 0; padding: 0; background: #2A2F3A; }
+body { counter-reset: page; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+section { width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; flex: none; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+section aside { display: none; }
+.fragment { opacity: 1; }
+x-shape { display: block; }
+x-shape[kind="arrow-right"] { background: transparent !important; width: 52px; height: 28px; clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+x-shape[kind="arrow-right"]::before { content: ""; display: block; width: 100%; height: 100%; background: #C8531B; }
+
 </style>
 </head>
 <body>
-<section id="s5" class="divider">
-  <p class="big">§5</p>
-  <h2>Lo scambio e il mercato</h2>
-  <p class="lead">Dal produttore a chi utilizza il bene</p>
-  <aside>Inizio del paragrafo 5. Tempo indicativo: 50 minuti.</aside>
+<section id="cover" class="cover">
+<p class="eyebrow">Modulo A · Capitolo 1 · Dentro l’impresa</p>
+<h1>Scambiare, consumare, risparmiare</h1>
+<p class="lead">§5 Lo scambio e il mercato · §6 Il consumo, il risparmio e l’investimento</p>
+<p class="sub mt">Economia aziendale · Classe prima ITE · prof. Bettino Camarda</p>
+<aside>Terza lezione sul capitolo 1 del libro “Dentro l’impresa” (Modulo A). Le slide riportano tutti i contenuti del §5 e del §6, compresi i box Economia Flash (la moneta QUID, nuovi prodotti e nuovi consumi, il risparmio in Italia), con approfondimenti segnalati, esempi attuali, dati Istat aggiornati, calcoli verificati, un’attività finale e una mappa di sintesi.</aside>
 </section>
+
+<section id="ripasso" class="dark">
+<p class="eyebrow">Ripasso</p>
+<h2>Dove eravamo rimasti</h2>
+<div class="pills">
+<p class="pill rise d1">Produzione</p>
+<p class="pill rise d2">Scambio</p>
+<p class="pill rise d3">Consumo</p>
+<p class="pill rise d4">Risparmio</p>
+<p class="pill rise d5">Investimento</p>
+</div>
+<p class="lead mt">Abbiamo visto <b>come si produce</b>: settori, fattori produttivi e costo di produzione.</p>
+<p class="mt">Oggi seguiamo il bene dopo la produzione: come arriva a chi lo usa (<b>scambio e mercato</b>), come viene usato (<b>consumo</b>) e che cosa succede a ciò che non si consuma (<b>risparmio e investimento</b>).</p>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Domande di ripasso (2-3 minuti): quali sono i cinque fattori produttivi? Che differenza c’è tra costi variabili e costi fissi? Che cos’è la quota di ammortamento?</aside>
+</section>
+
+<section id="s5" class="divider">
+<p class="big">§5</p>
+<h2>Lo scambio e il mercato</h2>
+<p class="lead">Dal produttore a chi utilizza il bene</p>
+<aside>Inizio del paragrafo 5. Tempo indicativo: 50 minuti.</aside>
+</section>
+
+<section id="scambio-monetario">
+<p class="eyebrow">§5 · Lo scambio</p>
+<h2>Lo scambio monetario</h2>
+<p class="lead">Tra la produzione e il consumo si inserisce lo scambio.</p>
+<div class="def mt"><p>Lo <b>scambio monetario</b> è la cessione di beni o servizi in cambio di denaro: comporta il pagamento del <b>prezzo</b>.</p></div>
+<div class="def mt"><p>Il <b>prezzo</b> è la quantità di moneta necessaria per ottenere un bene o un servizio: è il suo valore in termini monetari.</p></div>
+<div class="ex mt"><p class="tag">Esempi del libro</p><p>Un aspirapolvere da Expert costa 180 €; un giro in battello sul Lago di Como costa 15 €.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Definizioni ed esempi del libro (i prezzi sono indicativi, come nel testo). Chiedere: qual è l’ultimo scambio monetario che avete fatto? Che cosa avete ceduto e che cosa avete ricevuto?</aside>
+</section>
+
+<section id="prezzo">
+<p class="eyebrow">§5 · Lo scambio</p>
+<h2>Lo stesso prezzo, due punti di vista</h2>
+<div class="flow">
+<div class="step rise d1"><p>Venditore</p><p class="sm">cede il bene o presta il servizio</p></div>
+<div class="col" style="gap:12px;flex:none;align-items:center">
+<p style="font-size:24px;font-weight:700;color:#C8531B">bene o servizio →</p>
+<p style="font-size:24px;font-weight:700;color:#1A6B62">← denaro (prezzo)</p>
+</div>
+<div class="step rise d2"><p>Compratore</p><p class="sm">ottiene il bene o il servizio</p></div>
+</div>
+<div class="row mt">
+<div class="card rise d3"><h3>Per il venditore</h3><p>il prezzo incassato è un <b>ricavo di vendita</b></p></div>
+<div class="card teal rise d4"><h3>Per il compratore</h3><p>il prezzo pagato è un <b>costo di acquisto</b></p></div>
+</div>
+<div class="ex mt"><p class="tag">Esempio</p><p>Compri una felpa a 40,00 €: per te sono 40,00 € di costo, per il negozio 40,00 € di ricavo.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto del libro. È un concetto chiave per tutta l’economia aziendale: ogni scambio è visto in due modi opposti dalle due parti. Lo riprenderemo con la fattura e la contabilità.</aside>
+</section>
+
+<section id="baratto">
+<p class="eyebrow">§5 · Lo scambio</p>
+<h2>Prima della moneta: il baratto</h2>
+<div class="def"><p>Il <b>baratto</b>, tipico delle economie antiche, è la cessione di beni o servizi in cambio di altri beni o servizi, senza denaro.</p></div>
+<div class="row mt">
+<div class="card rise d1"><h3>Il limite del baratto</h3><p class="sm">Raramente una delle due parti ha proprio il bene che interessa all’altra.</p><p class="ex-label">Esempio del libro</p><p class="sm">Il contadino vuole scambiare il grano in eccesso con una zappa. Il pescatore vuole il grano, ma ha solo pesce: lo scambio non si fa.</p></div>
+<div class="card teal rise d2"><h3>Approfondimento</h3><p class="sm">Gli economisti la chiamano <b>doppia coincidenza dei bisogni</b>: per barattare servono due persone che vogliono, nello stesso momento, esattamente ciò che ha l’altra.</p><p class="ex-label">Oggi</p><p class="sm">il baratto sopravvive in piccolo: scambio di figurine, di vestiti, di oggetti usati tra privati.</p></div>
+</div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto ed esempio del libro; la “doppia coincidenza dei bisogni” è un approfondimento. La moneta supera il problema: il contadino vende il grano a chi lo vuole e con il denaro compra la zappa da chi la vende.</aside>
+</section>
+
+<section id="moneta">
+<p class="eyebrow">§5 · Approfondimento</p>
+<h2>A che cosa serve la moneta</h2>
+<div class="row">
+<div class="card rise d1"><h3>Mezzo di scambio</h3><p class="sm">Tutti la accettano in pagamento: supera il problema del baratto.</p></div>
+<div class="card teal rise d2"><h3>Misura del valore</h3><p class="sm">Permette di confrontare beni diversi: una pizza 8,00 €, un libro 16,00 €, cioè il libro “vale” due pizze.</p></div>
+<div class="card navy rise d3"><h3>Riserva di valore</h3><p class="sm">Si può conservare e spendere in futuro: è la base del risparmio.</p></div>
+</div>
+<div class="ex mt"><p class="tag">Le forme della moneta oggi</p><p>contanti · carte di debito e di credito · pagamenti con lo smartphone · bonifici, anche istantanei · app di pagamento</p></div>
+<p class="mt">Gli strumenti di pagamento li studieremo in dettaglio nel <b>Modulo D</b>.</p>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Approfondimento non presente nel libro: le tre funzioni classiche della moneta. Calcolo: 16,00 : 8,00 = 2. Collegamento con il Modulo D del libro (Gli strumenti di regolamento degli scambi).</aside>
+</section>
+
+<section id="scambio-creditizio">
+<p class="eyebrow">§5 · Lo scambio</p>
+<h2>Lo scambio creditizio</h2>
+<div class="def"><p><b>Scambio creditizio</b>: il prezzo si paga <b>dopo</b> la cessione del bene.</p></div>
+<div class="row mt">
+<div class="card rise d1"><h3>Creditore</h3><p>chi cede il bene e aspetta di essere pagato: ha un <b>credito</b></p></div>
+<div class="card teal rise d2"><h3>Debitore</h3><p>chi acquista il bene e pagherà dopo: ha un <b>debito</b></p></div>
+</div>
+<div class="ex mt"><p class="tag">Esempio del libro</p><p>Mario Leandri compra dalla Iceberg S.r.l. un frigorifero per la sua gelateria e concorda il pagamento <b>a 45 giorni</b> dalla consegna.</p><p>Mario Leandri è il <b>debitore</b>; la Iceberg S.r.l. è il <b>creditore</b>.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto ed esempio del libro. Tra imprese il pagamento dilazionato (a 30, 60, 90 giorni) è normale; lo ritroveremo nella fattura (condizioni di pagamento) e nei crediti verso clienti e debiti verso fornitori.</aside>
+</section>
+
+<section id="rate-oggi">
+<p class="eyebrow">§5 · Esempi di oggi</p>
+<h2>Lo scambio creditizio intorno a noi</h2>
+<div class="row">
+<div class="card rise d1"><h3>Pagare a rate</h3><p class="sm">Uno smartphone da 600,00 € pagato in 3 rate mensili:</p><div class="line"><p>Ogni rata</p><p class="amt">600,00 € : 3 = 200,00 €</p></div><p class="sm" style="margin-top:12px">Il bene si porta a casa subito, il prezzo si paga dopo: chi compra è <b>debitore</b> di chi gli ha concesso di pagare in seguito.</p></div>
+<div class="card teal rise d2"><h3>Tra imprese</h3><p class="sm">Un ristorante riceve ogni settimana la merce dal fornitore e paga la fattura <b>a 30 giorni</b>.</p><p class="ex-label">Chi è chi</p><p class="sm">ristorante = <b>debitore</b> · fornitore = <b>creditore</b></p></div>
+</div>
+<div class="warn mt"><p class="tag">Attenzione</p><p>Pagare dopo non vuol dire pagare meno: spesso, se si rinvia il pagamento, si pagano anche degli <b>interessi</b>.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Esempi aggiunti. Calcolo: 600,00 : 3 = 200,00. Le formule “compra ora, paghi dopo” sono forme di scambio creditizio: spesso il credito è concesso da una società finanziaria e non dal negozio. Spunto di educazione finanziaria: valutare sempre se si potranno pagare tutte le rate.</aside>
+</section>
+
+<section id="quid" class="sand">
+<p class="eyebrow">§5 · Economia Flash</p>
+<h2>Una moneta per gli scambi intergalattici</h2>
+<div class="row">
+<div class="col f1">
+<p>Se un giorno incontrassimo civiltà extraterrestri, potremmo commerciare con loro. Una moneta esiste già: il <b>QUID</b> (Quasi Universal Intergalactic Denomination).</p>
+<p>L’ha creata una società inglese di cambiavalute con il National Space Centre e l’Università di Leicester.</p>
+</div>
+<div class="card teal f1"><h3>Perché una moneta speciale</h3><p class="sm">· è fatta dello stesso materiale delle pentole antiaderenti</p><p class="sm">· resiste alle condizioni dello spazio, dove le monete normali potrebbero essere pericolose per gli astronauti</p><p class="sm">· nello spazio PIN, chip e bande magnetiche delle carte potrebbero non funzionare</p><p class="sm">· valori e colori diversi, con codici anti-contraffazione</p></div>
+</div>
+<div class="ex mt"><p class="tag">Per riflettere</p><p>Anche nello spazio servirebbe una moneta: senza, torneremmo al <b>baratto</b>, con tutti i suoi limiti.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Box curioso del libro. Si può presentare come un esperimento più che come una moneta davvero in uso: serve a riflettere sulle funzioni della moneta e sulle caratteristiche che deve avere (resistenza, difficile da falsificare, valori diversi).</aside>
+</section>
+
+<section id="mercato">
+<p class="eyebrow">§5 · Il mercato</p>
+<h2>Che cos’è il mercato</h2>
+<div class="def"><p>Il <b>mercato</b> è l’incontro tra chi offre beni e servizi (<b>venditori</b>) e chi li domanda (<b>compratori</b>).</p></div>
+<p class="mt">Non è per forza un <b>luogo fisico</b>, come il mercato settimanale in piazza: di solito indica l’insieme degli scambi di un certo bene o servizio, ovunque avvengano.</p>
+<div class="grid3 mt">
+<div class="card rise d1"><h3>Mercato dell’oro</h3><p class="sm">acquisti e vendite del metallo prezioso</p></div>
+<div class="card teal rise d2"><h3>Mercato del lavoro</h3><p class="sm">chi cerca lavoro e i datori di lavoro che cercano persone per certe mansioni, a un certo salario</p></div>
+<div class="card navy rise d3"><h3>Calciomercato</h3><p class="sm">le trattative per trasferire i calciatori da una squadra all’altra</p></div>
+</div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto ed esempi del libro. Domanda: in quale mercato “si incontrano” i ragazzi che vendono abiti usati sulle app e quelli che li comprano? (mercato dell’usato, online).</aside>
+</section>
+
+<section id="mercati-globali">
+<p class="eyebrow">§5 · Il mercato</p>
+<h2>Dal mercato locale al mercato globale</h2>
+<div class="flow">
+<div class="step rise d1"><p>Locale</p><p class="sm">il mercato rionale, il negozio del quartiere</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise d2"><p>Nazionale</p><p class="sm">un prodotto venduto in tutta Italia</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise d3"><p>Internazionale</p><p class="sm">scambi tra Paesi diversi</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step hot rise d4"><p>Globale</p></div>
+</div>
+<p class="lead mt">Con lo sviluppo della tecnologia e dei trasporti i mercati sono diventati <b>globali</b>.</p>
+<div class="row mt">
+<div class="card navy f1"><h3>Ieri</h3><p class="sm">alimenti e abbigliamento si compravano e vendevano soprattutto entro i confini locali e nazionali</p></div>
+<div class="card f1"><h3>Oggi</h3><p class="sm">sulle nostre tavole ci sono prodotti di altri continenti; jeans, magliette e giubbotti arrivano da Vietnam, Cina, Bangladesh; con l’e-commerce si compra da tutto il mondo</p></div>
+</div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto del libro (mercato locale, nazionale, internazionale; mercati globali; jeans dal Vietnam, dalla Cina e dal Bangladesh). Aggiunto l’e-commerce. Attività lampo: guardate l’etichetta di un vostro capo: dove è stato prodotto?</aside>
+</section>
+
+<section id="domanda-offerta">
+<p class="eyebrow">§5 · Il mercato · Approfondimento</p>
+<h2>Domanda, offerta e prezzo</h2>
+<div class="row">
+<div class="card rise d1"><h3>Domanda</h3><p class="sm">quantità che i compratori vogliono acquistare</p><p class="ex-label">Di solito</p><p class="sm">se il prezzo <b>sale</b>, la domanda <b>scende</b></p></div>
+<div class="card teal rise d2"><h3>Offerta</h3><p class="sm">quantità che i venditori vogliono vendere</p><p class="ex-label">Di solito</p><p class="sm">se il prezzo <b>sale</b>, l’offerta <b>aumenta</b>: vendere conviene di più</p></div>
+<div class="card navy rise d3"><h3>Prezzo di mercato</h3><p class="sm">nasce dall’incontro tra domanda e offerta</p></div>
+</div>
+<div class="ex mt"><p class="tag">Esempio: i biglietti di un concerto</p><p>Posti limitati e moltissimi fan che li vogliono: la domanda supera l’offerta e i prezzi salgono. Per un artista poco conosciuto succede il contrario.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Approfondimento non presente nel §5, presentato in forma qualitativa: il libro definisce il mercato come luogo, anche non fisico, dove si incontrano domanda e offerta (vedi sintesi del capitolo). Le leggi della domanda e dell’offerta verranno approfondite in Diritto ed Economia.</aside>
+</section>
+
+<section id="s6" class="divider">
+<p class="big">§6</p>
+<h2>Il consumo, il risparmio e l’investimento</h2>
+<p class="lead">Usare oggi, mettere da parte per domani, far crescere</p>
+<aside>Inizio del paragrafo 6. Tempo indicativo: 60 minuti, attività finale compresa.</aside>
+</section>
+
+<section id="consumo-diretto">
+<p class="eyebrow">§6 · Il consumo</p>
+<h2>Il consumo diretto</h2>
+<div class="def"><p>Il <b>consumo</b> è l’utilizzo dei beni e dei servizi ottenuti con la produzione per soddisfare i bisogni.</p></div>
+<p class="mt">È <b>diretto</b> quando chi acquista il bene lo consuma così com’è. Può riguardare:</p>
+<div class="row mt">
+<div class="card rise d1"><h3>Beni a uso immediato</h3><p class="sm">esauriscono la loro utilità in <b>un solo atto</b> di consumo</p><p class="ex-label">Esempi</p><p class="sm">mangiare un gelato, bere un’aranciata, usare un biglietto dell’autobus</p></div>
+<div class="card teal rise d2"><h3>Beni durevoli</h3><p class="sm">conservano la loro utilità e si usano <b>più volte</b> nel tempo</p><p class="ex-label">Esempi</p><p class="sm">un monopattino elettrico, un tablet, una bicicletta, un divano</p></div>
+</div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto del libro (gelato, aranciata; monopattino elettrico, tablet). Aggiunti biglietto dell’autobus, bicicletta, divano. Nota: il biglietto dell’autobus è il titolo per usare un servizio, che si consuma con il viaggio.</aside>
+</section>
+
+<section id="consumo-indiretto">
+<p class="eyebrow">§6 · Il consumo</p>
+<h2>Il consumo indiretto</h2>
+<p class="lead">È <b>indiretto</b> quando i beni servono a <b>produrre altri beni</b>: in questo caso diventano fattori produttivi.</p>
+<div class="row mt">
+<div class="card rise d1"><h3>Fattori a utilizzo singolo</h3><p class="sm">si usano una volta sola</p><p class="ex-label">Per fare un vestito</p><p class="sm">la stoffa, il filo, i bottoni</p></div>
+<div class="card teal rise d2"><h3>Fattori a utilizzo ripetuto</h3><p class="sm">si possono usare molte volte</p><p class="ex-label">Per fare un vestito</p><p class="sm">le forbici, la macchina da cucire</p></div>
+</div>
+<div class="ex mt"><p class="tag">Collegamento con il §4</p><p>Fattori a utilizzo singolo → <b>costi variabili</b> · fattori a utilizzo ripetuto → <b>costi fissi</b> (quote di ammortamento)</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto ed esempio del libro (stoffa, filo, bottoni; forbici, macchina da cucire). Il collegamento con i costi del §4 aiuta a vedere che si tratta degli stessi concetti visti da due lati.</aside>
+</section>
+
+<section id="diretto-indiretto-esempi">
+<p class="eyebrow">§6 · Esempi di oggi</p>
+<h2>Stesso bene, consumo diverso</h2>
+<table class="t">
+<tr class="h"><th style="width:20%">Bene</th><th style="width:40%">Consumo diretto</th><th style="width:40%">Consumo indiretto</th></tr>
+<tr><td>Latte</td><td>lo bevi a colazione (uso immediato)</td><td>il gelatiere lo usa per il gelato (utilizzo singolo)</td></tr>
+<tr class="alt"><td>Auto</td><td>l’auto di famiglia (bene durevole)</td><td>l’auto del tassista (utilizzo ripetuto)</td></tr>
+<tr><td>Computer</td><td>lo usi per giocare e studiare (bene durevole)</td><td>il grafico lo usa per lavorare (utilizzo ripetuto)</td></tr>
+<tr class="alt"><td>Arance</td><td>le mangi a merenda (uso immediato)</td><td>un’azienda ne fa succo (utilizzo singolo)</td></tr>
+</table>
+<div class="ex mt"><p>Non conta il bene, ma <b>come viene usato</b>: per soddisfare un bisogno o per produrre altro.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Esempi aggiunti. Si può coprire una colonna e farla completare alla classe.</aside>
+</section>
+
+<section id="risparmio">
+<p class="eyebrow">§6 · Il risparmio</p>
+<h2>Il risparmio</h2>
+<div class="def"><p>Il <b>risparmio</b> è ciò che non viene consumato ma accantonato per soddisfare <b>bisogni futuri</b>.</p></div>
+<div class="row mt">
+<div class="card rise d1"><h3>Risparmio monetario</h3><p class="sm">Si rinuncia a spendere una parte del proprio <b>reddito</b>.</p><p class="ex-label">Esempio del libro</p><p class="sm">Andrea ha guadagnato 800,00 € facendo il dog sitter. Vuole un tablet: invece del modello più costoso ne compra uno da 300,00 €.</p><div class="line tot"><p>Risparmio: 800,00 € − 300,00 €</p><p>500,00 €</p></div></div>
+<div class="card teal rise d2"><h3>Risparmio in natura</h3><p class="sm">Si destina una parte dei <b>beni</b> disponibili a un consumo futuro.</p><p class="ex-label">Esempio del libro</p><p class="sm">In vacanza in Puglia, Federica fa scorta di olio d’oliva e di conserva di pomodoro da consumare in inverno.</p></div>
+</div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto ed esempi del libro. Il calcolo 800,00 − 300,00 = 500,00 è aggiunto per rendere esplicito l’importo risparmiato da Andrea.</aside>
+</section>
+
+<section id="paniere" class="sand">
+<p class="eyebrow">§6 · Economia Flash</p>
+<h2>Nuovi prodotti, nuovi consumi</h2>
+<p>Ogni anno l’<b>Istat</b> aggiorna il <b>paniere</b>: l’elenco dei beni e servizi che gli italiani acquistano, usato per rilevare i prezzi al consumo.</p>
+<div class="row mt">
+<div class="card navy rise d1"><h3>1928</h3><p class="sm">primo paniere: legna da ardere, pennini, olio di ricino</p></div>
+<div class="card rise d2"><h3>1996</h3><p class="sm">entrano il walkman, l’autoradio con frontalino e i cellulari</p></div>
+<div class="card teal rise d3"><h3>Oggi</h3><p class="sm">auto e monopattini elettrici, consegna dei pasti a domicilio, trattamenti estetici, monoporzioni per single</p></div>
+<div class="card rise d4"><h3>2026</h3><p class="sm">grembiuli di scuola, kit di videosorveglianza, antivirus, tende da campeggio</p></div>
+</div>
+<div class="ex mt"><p>Sviluppo economico, tecnologia ed evoluzione sociale cambiano il paniere: cambiano i <b>bisogni</b> dei consumatori.</p></div>
+<div class="foot"><p>Fonte: libro di testo; Istat, aggiornamento del paniere 2026</p><p class="pg"></p></div>
+<aside>Box del libro (1928 e “oggi”), aggiornato. Nel 1996 entrarono nel paniere walkman, autoradio con frontalino e cellulari. Nel 2026 l’Istat ha inserito, tra gli altri, grembiuli scolastici, kit di videosorveglianza, antivirus e articoli da campeggio. Collegamento con il §1: i bisogni sono variabili nel tempo.</aside>
+</section>
+
+<section id="investimento">
+<p class="eyebrow">§6 · L’investimento</p>
+<h2>L’investimento</h2>
+<div class="def"><p><b>Investimento</b>: impiegare il risparmio (monetario o in natura) per ottenere in futuro più denaro o più beni di quelli accantonati.</p></div>
+<div class="grid4 mt">
+<div class="card rise d1"><h3>Concedere un prestito</h3><p class="sm">si riceve indietro la somma più gli interessi</p></div>
+<div class="card rise d2"><h3>Comprare un lingotto d’oro</h3><p class="sm">per rivenderlo in futuro</p></div>
+<div class="card rise d3"><h3>Aprire un negozio</h3><p class="sm">ad esempio di lampadari, per guadagnare con le vendite</p></div>
+<div class="card teal rise d4"><h3>Conservare il grano come semente</h3><p class="sm">investimento in natura: dal raccolto successivo si ottiene più grano</p></div>
+</div>
+<div class="ex mt"><p>In comune: l’obiettivo di ricavare <b>nel tempo</b> più di quanto si è impiegato all’inizio.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Definizione ed esempi del libro. Avvertenza da dare agli studenti: l’investimento ha uno scopo di guadagno, ma non è un guadagno sicuro (il prezzo dell’oro può scendere, un negozio può andare male).</aside>
+</section>
+
+<section id="banche">
+<p class="eyebrow">§6 · L’investimento</p>
+<h2>Il ruolo delle banche</h2>
+<p>Di solito il risparmio monetario si deposita in banca: per <b>sicurezza</b>, per usare i <b>servizi</b> offerti ai clienti e per ricevere degli <b>interessi</b>.</p>
+<div class="flow mt">
+<div class="step rise d1"><p>Famiglie</p><p class="sm">risparmiano</p></div>
+<div class="col" style="gap:8px;flex:none;align-items:center"><p style="font-size:24px;font-weight:700;color:#C8531B">risparmio →</p><p style="font-size:24px;font-weight:700;color:#1A6B62">← interesse</p></div>
+<div class="step hot rise d2"><p>Banca</p></div>
+<div class="col" style="gap:8px;flex:none;align-items:center"><p style="font-size:24px;font-weight:700;color:#C8531B">prestito →</p><p style="font-size:24px;font-weight:700;color:#1A6B62">← interesse</p></div>
+<div class="step rise d3"><p>Imprese</p><p class="sm">finanziano la produzione</p></div>
+</div>
+<div class="ex mt"><p class="tag">In sintesi</p><p>La banca <b>raccoglie</b> il risparmio dei privati pagando un interesse e lo <b>presta</b> a chi ne ha bisogno, come le imprese, facendosi pagare un interesse.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Contenuto del libro. Grazie alle banche il risparmio delle famiglie diventa investimento delle imprese: è il collegamento tra le ultime due fasi dell’attività economica.</aside>
+</section>
+
+<section id="banca-calcolo">
+<p class="eyebrow">§6 · Approfondimento</p>
+<h2>Come guadagna la banca</h2>
+<p>Esempio con tassi di interesse <b>ipotetici</b>, per un anno.</p>
+<div class="row mt">
+<div class="card teal f1 rise d1"><h3>Raccolta</h3><p class="sm">Giulia deposita 1.000,00 € e la banca le paga il 2% annuo.</p><p class="ex-label">Interesse pagato a Giulia</p><p><b>1.000,00 € × 2 : 100 = 20,00 €</b></p></div>
+<div class="card f1 rise d2"><h3>Prestito</h3><p class="sm">La banca presta 1.000,00 € a un’impresa al 6% annuo.</p><p class="ex-label">Interesse incassato dalla banca</p><p><b>1.000,00 € × 6 : 100 = 60,00 €</b></p></div>
+</div>
+<div class="def mt"><p>Differenza: 60,00 € − 20,00 € = <b>40,00 €</b>. Con questa differenza la banca copre i suoi costi e ottiene un utile.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Approfondimento con tassi inventati a scopo didattico (non sono tassi di mercato reali). Calcoli verificati: 1.000 × 2 : 100 = 20; 1.000 × 6 : 100 = 60; 60 − 20 = 40. Il calcolo dell’interesse verrà studiato nel Modulo C (I calcoli finanziari).</aside>
+</section>
+
+<section id="risparmio-italia" class="sand">
+<p class="eyebrow">§6 · Economia Flash</p>
+<h2>Il risparmio in Italia</h2>
+<div class="row">
+<div class="col f1">
+<p>Tradizionalmente l’Italia è tra i Paesi <b>più risparmiatori</b> al mondo.</p>
+<p class="ex-label" style="font-size:24px;font-weight:800;color:#1A6B62">Perché gli italiani risparmiano</p>
+<p class="sm" style="font-size:24px">per una vecchiaia serena, per il futuro di figli e nipoti, per proteggersi da crisi future</p>
+<p class="ex-label" style="font-size:24px;font-weight:800;color:#1A6B62">Dove va il risparmio</p>
+<p class="sm" style="font-size:24px">soprattutto nell’acquisto della prima casa, oppure resta depositato in banca</p>
+</div>
+<div class="card teal f1 rise d1"><h3>Il dato Istat più recente</h3><p class="big" style="font-size:120px;color:#C8531B;margin:8px 0">8,2%</p><p class="sm">del reddito disponibile risparmiato dalle famiglie nel 2025: circa <b>8,20 € ogni 100,00 €</b> di reddito</p></div>
+</div>
+<div class="warn mt"><p class="tag">Ma attenzione</p><p>Un <b>eccesso di risparmio</b> che non diventa né consumo né investimento può frenare l’economia: i fenomeni economici vanno sempre guardati da più punti di vista.</p></div>
+<div class="foot"><p>Fonte: libro di testo; Istat, Conti nazionali per settore istituzionale (aprile 2026)</p><p class="pg"></p></div>
+<aside>Box del libro, aggiornato con il dato Istat: nel 2025 la propensione al risparmio delle famiglie è stata dell’8,2% (8,3% nel 2024). Propensione al risparmio = parte del reddito disponibile che non viene spesa in consumi. Calcolo: 100,00 × 8,2 : 100 = 8,20.</aside>
+</section>
+
+<section id="caso-luca">
+<p class="eyebrow">§6 · Esempio riassuntivo · Il lavoro estivo in un bar</p>
+<h2>Luca guadagna 1.000,00 €</h2>
+<div class="col">
+<div class="li rise d1"><div class="num"><p>1</p></div><p>Spende 400,00 € per una vacanza con gli amici → <b>consumo</b></p></div>
+<div class="li rise d2"><div class="num"><p>2</p></div><p>Mette da parte 1.000,00 € − 400,00 € = 600,00 € → <b>risparmio</b></p></div>
+<div class="li rise d3"><div class="num"><p>3</p></div><p>Con 200,00 € compra un drone usato per fare riprese a pagamento → <b>investimento</b></p></div>
+<div class="li rise d4"><div class="num"><p>4</p></div><p>I restanti 600,00 € − 200,00 € = 400,00 € restano in banca → <b>risparmio monetario</b></p></div>
+</div>
+<div class="ex mt"><p>Controllo: 400,00 € + 200,00 € + 400,00 € = <b>1.000,00 €</b> ✓</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Esempio aggiunto che riepiloga consumo, risparmio e investimento. Calcoli verificati: 1.000 − 400 = 600; 600 − 200 = 400; 400 + 200 + 400 = 1.000. Domanda: se Luca usasse il drone solo per divertirsi, che cosa cambierebbe? (sarebbe consumo di un bene durevole, non investimento).</aside>
+</section>
+
+<section id="attivita" class="sand">
+<p class="eyebrow">Mettiti alla prova</p>
+<h2>Ragiona e calcola</h2>
+<ol class="q">
+<li>Compri un paio di scarpe da 85,00 €: per chi è un costo e per chi un ricavo?</li>
+<li>Un bar riceve 200 brioche dal forno e le paga dopo 30 giorni: che tipo di scambio è? Chi è il creditore e chi il debitore?</li>
+<li>Perché il baratto è stato sostituito dalla moneta? Fai un esempio.</li>
+<li>Consumo diretto o indiretto? Un panino mangiato a pranzo; il forno di una pizzeria; un tablet usato per studiare.</li>
+<li>Sofia ha 250,00 € di paghetta risparmiata. Spende 90,00 € in un videogioco e con 120,00 € compra materiale per fare braccialetti da vendere. Quanto ha consumato, quanto ha investito, quanto le resta?</li>
+</ol>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Soluzioni. 1) Costo per te (compratore), ricavo per il negozio (venditore). 2) Scambio creditizio: il forno è creditore, il bar debitore. 3) Per il problema della doppia coincidenza dei bisogni (es. contadino e pescatore). 4) Diretto (uso immediato); indiretto (fattore a utilizzo ripetuto); diretto (bene durevole). 5) Consumo 90,00 €; investimento 120,00 €; restano 250,00 − 90,00 − 120,00 = 40,00 € (risparmio).</aside>
+</section>
+
+<section id="mappa">
+<p class="eyebrow">Sintesi</p>
+<h2>Mappa della lezione</h2>
+<div class="row">
+<div class="card rise d1"><h3>Scambio</h3><p class="sm"><b>monetario</b>: bene contro denaro (ha sostituito il baratto)</p><p class="sm"><b>creditizio</b>: si paga dopo (creditore e debitore)</p><p class="sm">prezzo = ricavo per chi vende, costo per chi compra</p></div>
+<x-shape kind="arrow-right" class="arrow" style="align-self:center"></x-shape>
+<div class="card teal rise d2"><h3>Consumo</h3><p class="sm"><b>diretto</b>: beni a uso immediato o durevoli</p><p class="sm"><b>indiretto</b>: fattori a utilizzo singolo o ripetuto</p></div>
+<x-shape kind="arrow-right" class="arrow" style="align-self:center"></x-shape>
+<div class="card navy rise d3"><h3>Risparmio e investimento</h3><p class="sm"><b>risparmio</b>: monetario o in natura</p><p class="sm"><b>investimento</b>: impiegare il risparmio per ottenere di più</p><p class="sm">la banca collega risparmio e investimento</p></div>
+</div>
+<div class="ex mt"><p class="tag">Da ricordare</p><p>Il <b>mercato</b> è l’incontro, anche non fisico, tra chi offre e chi domanda: locale, nazionale, internazionale, globale.</p></div>
+<div class="foot"><p>Scambio, consumo e risparmio · Cap. 1</p><p class="pg"></p></div>
+<aside>Slide di chiusura per il ripasso orale. Prossima lezione: §7 I soggetti dell’attività economica (famiglie, imprese, Pubblica Amministrazione, enti non profit).</aside>
+</section>
+
 </body>
 </html>
