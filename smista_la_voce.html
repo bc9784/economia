@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smista la voce!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: arcade da classe, energico ma leggibile alla LIM e sul telefono
+   IDEA: un magazzino che smista pacchi su un nastro trasportatore: ogni pacco è una voce del CE
+   PICTURE: il pacco sul nastro in movimento e le casse colorate delle aree
+   COLOUR and TYPE: notte blu profonda, casse nei colori delle aree (azzurro, arancio, verde, grigio), accento giallo; Rubik + Nunito Sans
+   LAYOUT: una colonna su telefono, pacco in alto e casse sotto; alla LIM casse su 4 colonne */
+:root{color-scheme:dark;--bg:#0d1630;--bg2:#15214a;--ink:#f3f5fb;--mut:#a9b3cf;--y:#ffd23f;--car:#4f8ef7;--acc:#ff8a3d;--fin:#38c172;--imp:#9aa3b5;--cv:#e0b13a;--ok:#2fd17a;--ko:#ff5a5f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#24357a 0%,transparent 60%),var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.rk{font-family:Rubik,system-ui,sans-serif}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.scr{display:none;max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,36px) max(4vw,14px) 40px;min-height:100%}
+.scr.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,7vw,78px);line-height:1;margin:0 0 12px;font-weight:900;letter-spacing:-1px}
+.hero h1 span{color:var(--y)}
+.hero p{color:var(--mut);margin:0 0 6px;font-size:18px}
+.belt{position:relative;height:clamp(200px,26vw,300px);border-radius:24px;background:linear-gradient(#1b2a5c,#101a3b);overflow:hidden;box-shadow:inset 0 -2px 0 #ffffff14}
+.belt .track{position:absolute;left:-40px;right:-40px;bottom:46px;height:34px;background:repeating-linear-gradient(90deg,#2b3b72 0 30px,#22305f 30px 60px);border-top:4px solid #3b4d8a;border-bottom:4px solid #0a1230;animation:run 1.2s linear infinite}
+@keyframes run{to{background-position:60px 0}}
+.belt .box{position:absolute;bottom:84px;width:120px;height:92px;border-radius:12px;background:linear-gradient(160deg,#d9a35b,#b07a35);box-shadow:0 10px 0 #0006,inset 0 -6px 0 #0002;animation:slide 6s linear infinite}
+.belt .box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:#f2d39a}
+.belt .box b{position:absolute;left:10px;right:10px;top:28px;text-align:center;background:#fff;color:#1a2550;border-radius:6px;font:800 13px/1.2 Rubik,system-ui,sans-serif;padding:6px 2px}
+.belt .b2{animation-delay:-3s}
+@keyframes slide{from{left:-140px}to{left:110%}}
+.belt .bins{position:absolute;left:0;right:0;bottom:0;height:42px;display:flex}
+.belt .bins i{flex:1}
+</style>
+<section class="scr on" id="home">
+  <div class="hero">
+    <div>
+      <h1>Smista<br>la <span>voce!</span></h1>
+      <p>Riclassificazione del Conto economico · 5B AFM</p>
+      <p>Arriva un pacco sul nastro: è una voce del CE. Mettilo nella cassa giusta prima che scada il tempo.</p>
+    </div>
+    <div class="belt" aria-hidden="true">
+      <div class="track"></div>
+      <div class="box"><b>Salari e stipendi</b></div>
+      <div class="box b2"><b>Fitti attivi</b></div>
+      <div class="bins"><i style="background:var(--car)"></i><i style="background:var(--acc)"></i><i style="background:var(--fin)"></i><i style="background:var(--imp)"></i></div>
+    </div>
+  </div>
+
+<style>
+.set{margin-top:clamp(20px,3vw,34px);display:grid;gap:18px}
+.set h2{font-size:22px;margin:0 0 10px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mode{background:var(--bg2);border-radius:18px;padding:18px;text-align:left;border:3px solid transparent;min-height:132px;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.mode:hover{transform:translateY(-3px)}
+.mode.sel{border-color:var(--y);background:#1d2b5e}
+.mode b{font:800 20px/1.2 Rubik,system-ui,sans-serif}
+.mode small{color:var(--mut);font-size:15px;line-height:1.35}
+.mode .dot{width:34px;height:8px;border-radius:4px}
+.opts{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.seg{display:inline-flex;background:var(--bg2);border-radius:14px;padding:4px;gap:4px}
+.seg button{padding:10px 16px;border-radius:10px;min-height:44px;font-weight:700;color:var(--mut)}
+.seg button.sel{background:var(--y);color:#1a2550}
+.lbl{display:block;font-size:14px;color:var(--mut);margin-bottom:6px;font-weight:700}
+.teams{display:flex;flex-wrap:wrap;gap:10px}
+.teams input{background:var(--bg2);border:2px solid #2c3b70;color:var(--ink);border-radius:12px;padding:10px 12px;font:700 16px "Nunito Sans",system-ui,sans-serif;width:170px}
+.go{margin-top:8px;align-self:start;background:var(--y);color:#1a2550;font:900 24px Rubik,system-ui,sans-serif;padding:16px 44px;border-radius:18px;box-shadow:0 6px 0 #b8901b;min-height:60px}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b8901b}
+.best{color:var(--mut);font-size:15px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.mode small{font-size:14px}.teams input{width:100%}}
+</style>
+  <div class="set">
+    <div>
+      <h2>1 · Che cosa vuoi allenare?</h2>
+      <div class="modes" id="modes"></div>
+    </div>
+    <div class="opts">
+      <div><span class="lbl">2 · Come giocate?</span>
+        <div class="seg" id="who"><button data-v="solo" class="sel">Da solo (smartphone)</button><button data-v="team">A squadre (LIM)</button></div></div>
+      <div><span class="lbl">Carte per partita</span>
+        <div class="seg" id="len"><button data-v="10" class="sel">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>
+      <div><span class="lbl">Tempo per carta</span>
+        <div class="seg" id="tim"><button data-v="20" class="sel">20 s</button><button data-v="35">35 s</button><button data-v="0">Senza</button></div></div>
+    </div>
+    <div id="teamBox" hidden>
+      <span class="lbl">Squadre (a turno: ogni carta tocca a una squadra)</span>
+      <div class="seg" id="nt" style="margin-bottom:10px"><button data-v="2" class="sel">2</button><button data-v="3">3</button><button data-v="4">4</button></div>
+      <div class="teams" id="tnames"></div>
+    </div>
+    <button class="go" id="start">Gioca ▸</button>
+    <p class="best" id="best"></p>
+  </div>
+</section>
+
+<style>
+.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.hud .who{font:800 20px Rubik,system-ui,sans-serif}
+.hud .sc{font:900 28px Rubik,system-ui,sans-serif;color:var(--y)}
+.hud .n{margin-left:auto;color:var(--mut);font-weight:700}
+.combo{background:#ff8a3d;color:#1a1100;font:900 16px Rubik,system-ui,sans-serif;padding:4px 12px;border-radius:999px}
+.ico{background:var(--bg2);border-radius:12px;min-width:44px;min-height:44px;font-size:18px}
+.tbar{height:10px;border-radius:6px;background:#ffffff1a;overflow:hidden;margin-bottom:14px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--y));transform-origin:left}
+.tbar i.low{background:var(--ko)}
+.board{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.board div{background:var(--bg2);padding:6px 14px;border-radius:12px;font-weight:800}
+.board div.now{outline:3px solid var(--y)}
+.stage{position:relative;background:linear-gradient(#1b2a5c,#111b40);border-radius:24px;padding:22px clamp(14px,3vw,30px) 64px;overflow:hidden;margin-bottom:16px}
+.stage .track{position:absolute;left:-40px;right:-40px;bottom:16px;height:30px;background:repeating-linear-gradient(90deg,#2b3b72 0 30px,#22305f 30px 60px);border-top:4px solid #3b4d8a;animation:run 1.2s linear infinite}
+.ctx{font:700 14px "Nunito Sans",system-ui,sans-serif;color:var(--mut);margin:0 0 10px}
+.ctx b{color:var(--y)}
+.pk{position:relative;z-index:1;max-width:760px;margin:0 auto;background:linear-gradient(160deg,#f6e3bd,#e9c88a);color:#1a2550;border-radius:18px;padding:22px 26px 20px;box-shadow:0 12px 0 #0007;animation:in .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes in{from{transform:translateX(-60%) rotate(-4deg);opacity:0}}
+.pk .tg{display:inline-block;background:#1a2550;color:#f6e3bd;font:800 13px Rubik,system-ui,sans-serif;padding:3px 10px;border-radius:6px;margin-bottom:8px}
+.pk h3{font-size:clamp(24px,3.4vw,38px);line-height:1.12;margin:0;font-weight:800}
+.pk p{margin:8px 0 0;font-size:17px;color:#3b4668}
+.bins2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bin{position:relative;text-align:left;border-radius:18px;padding:14px 16px 14px 18px;min-height:92px;background:var(--bg2);border-bottom:8px solid var(--c);display:flex;flex-direction:column;gap:2px;transition:transform .12s,background .2s}
+.bin:hover{transform:translateY(-3px);background:#1f2d63}
+.bin b{font:800 19px/1.15 Rubik,system-ui,sans-serif}
+.bin small{color:var(--mut);font-size:14px;line-height:1.3}
+.bin .k{position:absolute;top:8px;right:10px;font:800 13px Rubik,system-ui,sans-serif;color:#ffffff55}
+.bin.right{background:#0f5132;border-color:var(--ok)}
+.bin.wrong{background:#5c1a1d;border-color:var(--ko)}
+.bin[disabled]{cursor:default}
+.calc .bin{min-height:76px;justify-content:center}
+.calc .bin b{font-size:24px}
+@media(max-width:900px){.bins2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.bin b{font-size:17px}.bin small{display:none}.bin{min-height:70px}}
+</style>
+<section class="scr" id="play">
+  <div class="hud">
+    <span class="who" id="who2"></span><span class="sc" id="sc">0</span><span class="combo" id="combo" hidden></span>
+    <span class="n" id="cnt"></span>
+    <button class="ico" id="mute" aria-label="Audio">🔊</button>
+    <button class="ico" id="quit" aria-label="Esci">✕</button>
+  </div>
+  <div class="board" id="board" hidden></div>
+  <div class="tbar"><i id="tb"></i></div>
+  <div class="stage"><p class="ctx" id="ctx"></p><div id="pk"></div><div class="track"></div></div>
+  <div class="bins2" id="bins"></div>
+</section>
+
+<style>
+.fb{position:fixed;inset:0;background:#050a1ccc;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.fb.on{display:flex}
+.fbc{max-width:720px;width:100%;background:#fff;color:#1a2550;border-radius:24px;padding:26px clamp(18px,4vw,36px);border-top:14px solid var(--ok);animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
+.fbc.ko{border-top-color:var(--ko)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.fbc h2{font-size:clamp(28px,4vw,40px);margin:0;font-weight:900}
+.fbc .pts{font:900 22px Rubik,system-ui,sans-serif;color:#0f8a4a}
+.fbc .ans{margin:12px 0 4px;font-size:19px}
+.fbc .why{background:#eef3fa;border-radius:14px;padding:14px 18px;margin:12px 0 18px;font-size:19px;line-height:1.45}
+.fbc .why b{color:#c8632b}
+.nx{background:#1a2550;color:#fff;font:800 20px Rubik,system-ui,sans-serif;padding:14px 34px;border-radius:14px;min-height:52px}
+</style>
+<div class="fb" id="fb"><div class="fbc" id="fbc"></div></div>
+
+<style>
+.end h1{font-size:clamp(36px,6vw,64px);margin:0 0 6px;font-weight:900}
+.end .big{font:900 clamp(56px,10vw,110px)/1 Rubik;color:var(--y);margin:10px 0}
+.stars{font-size:40px;letter-spacing:6px}
+.pod{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.pod div{background:var(--bg2);border-radius:18px;padding:16px 22px;min-width:170px}
+.pod div:first-child{background:linear-gradient(160deg,#ffd23f,#f0a92a);color:#1a2550}
+.pod b{display:block;font:900 30px Rubik,system-ui,sans-serif}
+.rev{display:grid;gap:10px;margin:18px 0 24px}
+.rev div{background:var(--bg2);border-radius:14px;padding:12px 16px;border-left:8px solid var(--ko)}
+.rev div.okr{border-left-color:var(--ok)}
+.rev p{margin:2px 0;font-size:16px}
+.rev .w{color:var(--mut)}
+.row2{display:flex;gap:12px;flex-wrap:wrap}
+.alt{background:var(--bg2);color:var(--ink);font:800 20px Rubik,system-ui,sans-serif;padding:16px 30px;border-radius:18px;min-height:60px}
+</style>
+<section class="scr end" id="end">
+  <h1 id="eh"></h1>
+  <div id="eres"></div>
+  <h2 style="font-size:22px;margin:18px 0 0">Rivediamo le carte</h2>
+  <div class="rev" id="rev"></div>
+  <div class="row2"><button class="go" id="again">Rigioca ▸</button><button class="alt" id="menu">Menu</button></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const eu=v=>v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const DV=[
+ ["vp","Valore della produzione","ricavi, variazioni prodotti, incrementi","var(--car)"],
+ ["ce","Costi esterni","pagati ad altre imprese → prima del VA","var(--car)"],
+ ["pe","Costi del personale","dopo il VA → si ottiene il MOL","var(--car)"],
+ ["am","Ammortamenti, svalutazioni, accantonamenti","non escono in denaro → dopo il MOL","var(--car)"],
+ ["ac","Gestione accessoria","attività estranee al mestiere","var(--acc)"],
+ ["fi","Gestione finanziaria","interessi e dividendi","var(--fin)"],
+ ["im","Imposte","ultima riga prima dell'utile","var(--imp)"]];
+const DC=[
+ ["ri","Ricavi netti di vendita","vendite meno resi","var(--car)"],
+ ["cv","Costo del venduto","magazzino, acquisti, costi industriali","var(--cv)"],
+ ["co","Costi commerciali","servono a vendere","var(--car)"],
+ ["ad","Costi amministrativi","servono a gestire l'impresa","var(--car)"],
+ ["ac","Gestione accessoria","attività estranee al mestiere","var(--acc)"],
+ ["fi","Gestione finanziaria","interessi e dividendi","var(--fin)"],
+ ["im","Imposte","ultima riga prima dell'utile","var(--imp)"]];
+const VA=[
+ ["Ricavi delle vendite di prodotti","A.1","vp","Vendere i prodotti è il <b>mestiere</b> dell'impresa: è la prima riga del valore della produzione."],
+ ["Resi su vendite","riducono A.1","vp","I resi <b>riducono i ricavi</b>: si tolgono dentro il valore della produzione (ricavi netti), non sono un costo esterno."],
+ ["Variazione positiva delle rimanenze di prodotti finiti","A.2","vp","Prodotti fatti quest'anno e non ancora venduti: sono <b>produzione dell'anno</b>, quindi si sommano."],
+ ["Incrementi di immobilizzazioni per lavori interni","A.4","vp","Un bene costruito <b>per sé</b> con operai e materie dell'impresa è produzione dell'anno: si somma nel valore della produzione."],
+ ["Rimborsi delle spese di trasporto addebitate ai clienti","A.5","vp","Nascono dalla <b>vendita</b> dei prodotti: sono caratteristici e restano nel valore della produzione."],
+ ["Contributi in conto esercizio","A.5","vp","Integrano i ricavi dell'<b>attività tipica</b>: restano nel valore della produzione."],
+ ["Acquisti di materie prime","B.6","ce","Le materie si comprano da <b>altre imprese</b>: costo esterno."],
+ ["Variazione delle rimanenze di materie","B.11","ce","Corregge gli acquisti: acquisti ± variazione = <b>materie consumate</b>, un costo esterno. Attenzione al segno."],
+ ["Energia elettrica della fabbrica","B.7","ce","È un servizio pagato a un'<b>altra impresa</b>: costo esterno."],
+ ["Canoni di leasing di un macchinario","B.8","ce","Godimento di beni di terzi: si paga un'<b>altra impresa</b> per usare il suo bene. Costo esterno."],
+ ["Commissioni bancarie e spese di tenuta conto","B.7","ce","Sono <b>servizi</b> della banca, non interessi: costo esterno. Gli interessi invece vanno nella finanziaria."],
+ ["Consulenza del commercialista","B.7","ce","Servizio pagato a un professionista esterno: <b>costo esterno</b>."],
+ ["Perdite su crediti","B.14","ce","Onere diverso di gestione caratteristico: sta tra i <b>costi esterni</b>, prima del valore aggiunto."],
+ ["Fitti passivi del capannone in cui si produce","B.8","ce","Si paga il proprietario del capannone: <b>costo esterno</b>, caratteristico perché lì si produce."],
+ ["Manutenzione degli impianti fatta da una ditta esterna","B.7","ce","Servizio di un'<b>altra impresa</b>: costo esterno."],
+ ["Salari e stipendi","B.9","pe","Il personale <b>non</b> è un costo esterno: riceve una parte del valore aggiunto. Si toglie dopo il VA e si ottiene il MOL."],
+ ["Oneri sociali (contributi INPS e INAIL)","B.9","pe","Sono parte del <b>costo del lavoro</b>: vanno con i salari, dopo il valore aggiunto."],
+ ["Trattamento di fine rapporto (TFR)","B.9","pe","Anche il TFR è <b>costo del personale</b>: dopo il valore aggiunto."],
+ ["Ammortamento dei macchinari","B.10 b","am","Logorio dei beni: quest'anno <b>non esce denaro</b>. Si toglie dopo il MOL."],
+ ["Ammortamento del software gestionale","B.10 a","am","Anche gli ammortamenti immateriali <b>non escono in denaro</b>: dopo il MOL."],
+ ["Svalutazione dei crediti verso clienti","B.10 d","am","È una <b>stima</b>, non esce denaro: va con gli ammortamenti, dopo il MOL."],
+ ["Accantonamento al fondo rischi","B.12","am","Stima di costi futuri, non esce denaro: <b>dopo il MOL</b>."],
+ ["Fitti attivi di un appartamento che l'impresa non usa","A.5","ac","Affittare un immobile non è il <b>mestiere</b> dell'impresa: scende nella gestione accessoria, sotto il reddito operativo."],
+ ["IMU sull'appartamento dato in affitto","B.14","ac","Il costo <b>segue il suo ricavo</b>: se il fitto è accessorio, anche l'IMU su quell'immobile lo è."],
+ ["Plusvalenza dalla vendita di un fabbricato civile non usato","A.5","ac","Il fabbricato non serviva all'attività: è un guadagno <b>estraneo al mestiere</b>. Gestione accessoria."],
+ ["Interessi passivi sul mutuo","C.17","fi","Gli interessi sono il <b>prezzo del denaro</b>: gestione finanziaria, sotto il reddito operativo."],
+ ["Interessi attivi sul conto corrente","C.16","fi","Rendimento del denaro depositato: <b>gestione finanziaria</b>."],
+ ["Dividendi da partecipazioni","C.15","fi","Rendimento di un <b>investimento finanziario</b>: gestione finanziaria."],
+ ["IRES dell'esercizio","20)","im","Imposta sul reddito: è sempre l'<b>ultima riga</b> prima dell'utile."],
+ ["IRAP dell'esercizio","20)","im","Anche l'IRAP sta tra le <b>imposte sul reddito</b>: ultima riga prima dell'utile."]];
+const CV=[
+ ["Ricavi delle vendite","A.1","ri","Vendere è il mestiere: <b>prima riga</b> della scala."],
+ ["Resi su vendite","riducono A.1","ri","Riducono i ricavi: si tolgono per avere i <b>ricavi netti</b>."],
+ ["Acquisti di materie prime","B.6","cv","Le materie servono a produrre: entrano <b>direttamente</b> nel costo del venduto."],
+ ["Esistenze iniziali di prodotti finiti","magazzino","cv","Prodotti disponibili per la vendita: si <b>sommano</b> nel costo del venduto."],
+ ["Rimanenze finali di materie","magazzino","cv","Materie <b>non usate</b>: si <b>tolgono</b> dal costo del venduto (ma la cassa giusta è sempre il costo del venduto)."],
+ ["Salari degli operai di produzione","B.9","cv","Il lavoro in fabbrica serve a <b>produrre</b>: costo industriale, quindi costo del venduto."],
+ ["Ammortamento dei macchinari della fabbrica","B.10 b","cv","Il macchinario lavora in fabbrica: costo <b>industriale</b>."],
+ ["Energia elettrica dello stabilimento","B.7","cv","Serve a <b>produrre</b>: costo industriale."],
+ ["Manutenzione degli impianti produttivi","B.7","cv","Gli impianti producono: costo <b>industriale</b>."],
+ ["Trasporti sugli acquisti di materie","B.7","cv","Fanno parte del <b>costo d'acquisto</b> delle materie: costo del venduto."],
+ ["Incrementi di immobilizzazioni per lavori interni","A.4","cv","Si <b>tolgono</b> dal costo del venduto: quel bene non è stato venduto a nessuno."],
+ ["Stipendi dei venditori","B.9","co","I venditori servono a <b>vendere</b>: costo commerciale."],
+ ["Provvigioni agli agenti di commercio","B.7","co","Si pagano per <b>vendere</b>: costo commerciale."],
+ ["Pubblicità e fiere","B.7","co","Servono a <b>far conoscere e vendere</b> i prodotti: costo commerciale."],
+ ["Trasporti sulle vendite ai clienti","B.7","co","Il prodotto è già fatto, va <b>consegnato</b>: costo commerciale."],
+ ["Ammortamento dei furgoni per le consegne ai clienti","B.10 b","co","I furgoni servono a <b>consegnare</b> ciò che si vende: costo commerciale."],
+ ["Imballaggi per le spedizioni ai clienti","B.6","co","Servono a <b>spedire</b> il venduto: costo commerciale."],
+ ["Stipendi degli impiegati dell'amministrazione","B.9","ad","Gli impiegati <b>gestiscono</b> l'impresa: costo amministrativo."],
+ ["Consulenza del commercialista","B.7","ad","Riguarda la <b>gestione</b> dell'impresa: costo amministrativo."],
+ ["Fitto passivo degli uffici della direzione","B.8","ad","Negli uffici si <b>amministra</b>: costo amministrativo."],
+ ["Ammortamento di mobili e computer degli uffici","B.10 b","ad","Beni che lavorano negli <b>uffici</b>: costo amministrativo."],
+ ["Cancelleria degli uffici","B.6","ad","Materiale per gli <b>uffici</b>: costo amministrativo."],
+ ["Svalutazione dei crediti (come nella tabella del libro)","B.10 d","ad","Negli esercizi del libro è attribuita all'<b>amministrazione</b>: riguarda la gestione dei clienti."],
+ ["Fitti attivi di un immobile non usato","A.5","ac","Non è il mestiere: <b>gestione accessoria</b>, uguale nelle due configurazioni."],
+ ["Interessi passivi su un prestito bancario","C.17","fi","Prezzo del denaro: <b>gestione finanziaria</b>, sotto il reddito operativo."],
+ ["IRES dell'esercizio","20)","im","Imposta sul reddito: <b>ultima riga</b> prima dell'utile."]];
+const CA=[
+ ["Ricavi netti 800.000,00 · variazione rimanenze prodotti + 20.000,00 · incrementi per lavori interni 30.000,00. Valore della produzione?",["850.000,00","790.000,00","810.000,00","830.000,00"],"800.000 + 20.000 + 30.000 = <b>850.000,00</b>. Le variazioni positive e gli incrementi sono produzione dell'anno."],
+ ["Valore della produzione 900.000,00 · costi esterni 600.000,00. Valore aggiunto?",["300.000,00","1.500.000,00","600.000,00","250.000,00"],"Valore aggiunto = valore della produzione − costi esterni = 900.000 − 600.000 = <b>300.000,00</b>."],
+ ["Valore aggiunto 300.000,00 · costi del personale 180.000,00. MOL?",["120.000,00","480.000,00","180.000,00","100.000,00"],"MOL = valore aggiunto − personale = 300.000 − 180.000 = <b>120.000,00</b>."],
+ ["MOL 120.000,00 · ammortamenti 45.000,00 · svalutazione crediti 5.000,00. Reddito operativo?",["70.000,00","75.000,00","165.000,00","50.000,00"],"120.000 − 45.000 − 5.000 = <b>70.000,00</b>. Ammortamenti e svalutazioni si tolgono dopo il MOL."],
+ ["Acquisti di materie 400.000,00 · B.11 = − 10.000,00 (magazzino materie aumentato). Materie consumate?",["390.000,00","410.000,00","400.000,00","10.000,00"],"Il magazzino è salito: non tutto è stato usato. 400.000 − 10.000 = <b>390.000,00</b>."],
+ ["Esistenze 50.000,00 · acquisti 300.000,00 · rimanenze 70.000,00 · costi industriali 150.000,00. Costo del venduto?",["430.000,00","570.000,00","470.000,00","400.000,00"],"50.000 + 300.000 − 70.000 + 150.000 = <b>430.000,00</b>. Le rimanenze si tolgono."],
+ ["Ricavi netti 1.000.000,00 · costo del venduto 700.000,00. Margine lordo?",["300.000,00","1.700.000,00","700.000,00","330.000,00"],"Margine lordo = ricavi netti − costo del venduto = <b>300.000,00</b>."],
+ ["Margine lordo 300.000,00 · costi commerciali 90.000,00 · costi amministrativi 60.000,00. Reddito operativo?",["150.000,00","210.000,00","240.000,00","450.000,00"],"300.000 − 90.000 − 60.000 = <b>150.000,00</b>."],
+ ["Reddito operativo 150.000,00 · gestione accessoria + 8.000,00 · gestione finanziaria − 28.000,00. Risultato prima delle imposte?",["130.000,00","186.000,00","170.000,00","114.000,00"],"150.000 + 8.000 − 28.000 = <b>130.000,00</b>."],
+ ["Risultato prima delle imposte 130.000,00 · imposte 39.000,00. Utile dell'esercizio?",["91.000,00","169.000,00","130.000,00","94.000,00"],"130.000 − 39.000 = <b>91.000,00</b>."],
+ ["Ricavi netti 500.000,00 · costo del venduto 380.000,00 · commerciali 40.000,00 · amministrativi 30.000,00. Reddito operativo?",["50.000,00","120.000,00","80.000,00","90.000,00"],"Margine lordo 120.000; 120.000 − 40.000 − 30.000 = <b>50.000,00</b>."],
+ ["Simonetti (es. 5.6): valore aggiunto 3.574.380,00 · personale 1.845.760,00. MOL?",["1.728.620,00","5.420.140,00","1.845.760,00","1.782.620,00"],"3.574.380 − 1.845.760 = <b>1.728.620,00</b>."],
+ ["Nel CE a valore aggiunto il reddito operativo è 764.170,00. Quanto risulta nel CE a ricavi e costo del venduto?",["764.170,00","2.585.250,00","Dipende dalla tabella delle funzioni","Non si può sapere"],"Le voci sono le stesse, cambia solo come si raggruppano: il reddito operativo è <b>sempre uguale</b> (764.170,00)."],
+ ["Gamma (es. 5.7): ricavi 3.441.599,80 · costo del venduto 2.995.196,26. Margine lordo?",["446.403,54","6.436.796,06","456.403,54","2.995.196,26"],"3.441.599,80 − 2.995.196,26 = <b>446.403,54</b>."]];
+const MODES=[
+ ["va","CE a valore aggiunto","In quale gradino della scala va la voce?","var(--car)"],
+ ["cv","CE a costo del venduto","Produrre, vendere o amministrare?","var(--cv)"],
+ ["ca","Calcolo lampo","Valore aggiunto, MOL, margine lordo, reddito operativo","var(--fin)"],
+ ["mx","Mix finale","Un po' di tutto: prova da verifica","var(--acc)"]];
+let st={mode:"va",who:"solo",len:10,tim:20,nt:2,names:["Squadra A","Squadra B","Squadra C","Squadra D"]};
+try{const s=JSON.parse(localStorage.getItem("smista")||"null");if(s)Object.assign(st,s.st||{});}catch(e){}
+const save=b=>{try{const o=JSON.parse(localStorage.getItem("smista")||"{}");o.st=st;if(b)o.best=Object.assign(o.best||{},b);localStorage.setItem("smista",JSON.stringify(o));}catch(e){}};
+const bestOf=m=>{try{return (JSON.parse(localStorage.getItem("smista")||"{}").best||{})[m]||0}catch(e){return 0}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderHome(){
+  $("#modes").innerHTML=MODES.map(m=>`<button class="mode${st.mode===m[0]?" sel":""}" data-m="${m[0]}"><span class="dot" style="background:${m[3]}"></span><b>${m[1]}</b><small>${m[2]}</small></button>`).join("");
+  for(const id of ["who","len","tim","nt"]) for(const b of $("#"+id).children) b.classList.toggle("sel",String(st[id])===b.dataset.v);
+  $("#teamBox").hidden=st.who!=="team";
+  $("#tnames").innerHTML=st.names.slice(0,st.nt).map((n,i)=>`<input aria-label="Nome squadra ${i+1}" data-i="${i}" value="${esc(n)}" maxlength="18">`).join("");
+  const b=bestOf(st.mode); $("#best").textContent=b?`Il tuo record in questa modalità: ${b} punti`:"";
+}
+$("#modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(!b)return;st.mode=b.dataset.m;save();renderHome();});
+for(const id of ["who","len","tim","nt"]) $("#"+id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[id]=id==="who"?b.dataset.v:+b.dataset.v;save();renderHome();});
+$("#tnames").addEventListener("input",e=>{const i=+e.target.dataset.i;st.names[i]=e.target.value||`Squadra ${"ABCD"[i]}`;save();});
+
+/* audio */
+let ac=null,muted=false;
+function tone(f,d,type="sine",v=.15,delay=0){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+delay;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d);}catch(e){}}
+const sOk=()=>{tone(660,.12,"triangle");tone(990,.18,"triangle",.15,.1)},sKo=()=>{tone(220,.3,"sawtooth",.08)},sTick=()=>tone(880,.05,"square",.04);
+$("#mute").addEventListener("click",()=>{muted=!muted;$("#mute").textContent=muted?"🔇":"🔊";});
+
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
+let G=null,timer=null;
+function deck(){
+  const va=shuf(VA).map(x=>({k:"va",x})),cv=shuf(CV).map(x=>({k:"cv",x})),ca=shuf(CA).map(x=>({k:"ca",x}));
+  const n=st.len;
+  if(st.mode==="va")return va.slice(0,n);
+  if(st.mode==="cv")return cv.slice(0,n);
+  if(st.mode==="ca")return ca.slice(0,Math.min(n,CA.length));
+  const a=Math.round(n*.4),b=Math.round(n*.4);return shuf(va.slice(0,a).concat(cv.slice(0,b),ca.slice(0,n-a-b)));
+}
+function start(){
+  const d=deck();
+  G={d,i:0,teams:st.who==="team"?st.names.slice(0,st.nt).map(n=>({n,s:0,c:0,ok:0})):[{n:"Tu",s:0,c:0,ok:0}],log:[],busy:false};
+  show("play");next();
+}
+function show(id){for(const s of document.querySelectorAll(".scr"))s.classList.toggle("on",s.id===id);window.scrollTo(0,0);}
+function cur(){return G.teams[G.i%G.teams.length]}
+function hud(){
+  const t=cur();
+  $("#who2").textContent=G.teams.length>1?`Tocca a: ${t.n}`:"Punti";
+  $("#sc").textContent=t.s;
+  const m=mult(t.c);$("#combo").hidden=m<2;$("#combo").textContent=`Combo ×${m}`;
+  $("#cnt").textContent=`Carta ${G.i+1} di ${G.d.length}`;
+  const bd=$("#board");bd.hidden=G.teams.length<2;
+  bd.innerHTML=G.teams.map((x,j)=>`<div class="${j===G.i%G.teams.length?"now":""}">${esc(x.n)}: ${x.s}</div>`).join("");
+}
+const mult=c=>c>=5?3:c>=3?2:1;
+function next(){
+  if(G.i>=G.d.length)return end();
+  G.busy=false;hud();
+  const c=G.d[G.i];
+  if(c.k==="ca"){
+    $("#ctx").innerHTML="Calcolo lampo · <b>scegli il risultato giusto</b>";
+    $("#pk").innerHTML=`<div class="pk"><span class="tg">Calcola</span><h3 style="font-size:clamp(20px,2.6vw,30px)">${c.x[0]}</h3></div>`;
+    G.opts=shuf(c.x[1].map((v,j)=>({v,ok:j===0})));
+    $("#bins").className="bins2 calc";
+    $("#bins").innerHTML=G.opts.map((o,j)=>`<button class="bin" data-j="${j}" style="--c:var(--fin)"><span class="k">${j+1}</span><b>${o.v}</b></button>`).join("");
+  }else{
+    const D=c.k==="va"?DV:DC;
+    $("#ctx").innerHTML=c.k==="va"?"Configurazione: <b>CE a valore aggiunto</b> · in quale gradino va?":"Configurazione: <b>CE a ricavi e costo del venduto</b> · in quale riga va?";
+    $("#pk").innerHTML=`<div class="pk"><span class="tg">Voce del CE civilistico · ${c.x[1]}</span><h3>${c.x[0]}</h3></div>`;
+    $("#bins").className="bins2";
+    $("#bins").innerHTML=D.map((b,j)=>`<button class="bin" data-j="${j}" style="--c:${b[3]}"><span class="k">${j+1}</span><b>${b[1]}</b><small>${b[2]}</small></button>`).join("");
+  }
+  startTimer();
+}
+function startTimer(){
+  clearInterval(timer);const tb=$("#tb");
+  if(!st.tim){tb.style.transform="scaleX(1)";tb.classList.remove("low");G.left=0;return;}
+  const T=st.tim*1000,t0=performance.now();G.left=st.tim;let lastS=st.tim;
+  timer=setInterval(()=>{const el=performance.now()-t0,r=Math.max(0,1-el/T);tb.style.transform=`scaleX(${r})`;tb.classList.toggle("low",r<.25);
+    G.left=Math.ceil(r*st.tim);if(G.left<=5&&G.left<lastS&&G.left>0){sTick();}lastS=G.left;
+    if(r<=0){clearInterval(timer);answer(-1);}},100);
+}
+$("#bins").addEventListener("click",e=>{const b=e.target.closest(".bin");if(b&&!G.busy)answer(+b.dataset.j);});
+document.addEventListener("keydown",e=>{
+  if($("#fb").classList.contains("on")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();goOn();return;}
+  if(!$("#play").classList.contains("on")||G.busy)return;
+  const n=+e.key;if(n>=1&&n<=$("#bins").children.length)answer(n-1);
+});
+function answer(j){
+  G.busy=true;clearInterval(timer);
+  const c=G.d[G.i],t=cur();let ok,right,rightTxt,why;
+  if(c.k==="ca"){right=G.opts.findIndex(o=>o.ok);ok=j===right;rightTxt=c.x[1][0];why=c.x[2];}
+  else{const D=c.k==="va"?DV:DC;right=D.findIndex(b=>b[0]===c.x[2]);ok=j===right;rightTxt=D[right][1];why=c.x[3];}
+  const bins=[...$("#bins").children];bins.forEach(b=>b.disabled=true);
+  bins[right].classList.add("right");if(j>=0&&!ok)bins[j].classList.add("wrong");
+  let pts=0;
+  if(ok){t.c++;t.ok++;pts=(100+(st.tim?G.left*5:0))*mult(t.c);t.s+=pts;sOk();}else{t.c=0;sKo();}
+  G.log.push({q:c.k==="ca"?c.x[0]:c.x[0],ok,rightTxt,why,team:t.n,k:c.k});
+  hud();
+  const head=ok?"Giusto!":(j<0?"Tempo scaduto!":"Non ancora!");
+  setTimeout(()=>{
+    $("#fbc").className="fbc"+(ok?"":" ko");
+    $("#fbc").innerHTML=`<h2>${head}</h2>${ok?`<p class="pts">+ ${pts} punti${mult(t.c)>1?` · combo ×${mult(t.c)}`:""}</p>`:""}
+      <p class="ans">${c.k==="ca"?"Risultato":"Va in"}: <b>${rightTxt}</b></p><div class="why"><b>Perché?</b> ${why}</div><button class="nx" id="nx">Avanti ▸</button>`;
+    $("#fb").classList.add("on");$("#nx").focus();$("#nx").onclick=goOn;
+  },ok?450:650);
+}
+function goOn(){$("#fb").classList.remove("on");G.i++;next();}
+function end(){
+  show("end");const tot=G.d.length;
+  if(G.teams.length>1){
+    const r=G.teams.slice().sort((a,b)=>b.s-a.s);
+    $("#eh").textContent=`Vince ${r[0].n}!`;
+    $("#eres").innerHTML=`<div class="pod">${r.map((x,j)=>`<div>${j+1}° · ${esc(x.n)}<b>${x.s}</b>${x.ok} risposte giuste</div>`).join("")}</div>`;
+  }else{
+    const t=G.teams[0],p=t.ok/tot,stars=p>=.9?3:p>=.7?2:p>=.5?1:0;
+    $("#eh").textContent=p>=.9?"Sei pronto per la verifica!":p>=.7?"Ottimo lavoro!":p>=.5?"Ci sei quasi":"Riproviamo insieme";
+    const old=bestOf(st.mode);if(t.s>old)save({[st.mode]:t.s});
+    $("#eres").innerHTML=`<div class="big">${t.s}</div><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><p>${t.ok} risposte giuste su ${tot}${t.s>old&&old?" · <b>nuovo record!</b>":""}</p>`;
+  }
+  const errs=G.log.filter(l=>!l.ok),list=errs.length?errs:G.log;
+  $("#rev").innerHTML=(errs.length?"":`<p>Nessun errore: ecco il ripasso di tutte le carte.</p>`)+list.map(l=>`<div class="${l.ok?"okr":""}"><p><b>${l.q}</b>${G.teams.length>1?` <span class="w">(${esc(l.team)})</span>`:""}</p><p>${l.k==="ca"?"Risultato":"Va in"}: <b>${l.rightTxt}</b></p><p class="w">${l.why}</p></div>`).join("");
+}
+$("#start").addEventListener("click",start);
+$("#again").addEventListener("click",start);
+$("#menu").addEventListener("click",()=>{renderHome();show("home");});
+$("#quit").addEventListener("click",()=>{clearInterval(timer);$("#fb").classList.remove("on");renderHome();show("home");});
+renderHome();
+}
+</script>
+</body>
+</html>
