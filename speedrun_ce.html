@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed run CE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gara a cronometro, nervosa ma pulita: come uno speedrun con i parziali
+   IDEA: il pannello dei tempi di uno speedrunner, con parziali contro il record personale, sopra il foglio della verifica
+   PICTURE: il cronometro enorme e lo schema del CE riclassificato che si riempie, voce dopo voce
+   COLOUR and TYPE: quasi nero, verde lime per il tempo e le voci giuste, rosso per penalità, oro per i record; Space Grotesk + JetBrains Mono
+   LAYOUT: barra del tempo in alto; voci a sinistra e schema a destra; su telefono voci sopra e schema sotto */
+:root{color-scheme:dark;--bg:#0d0e12;--p:#16181f;--p2:#1e2129;--ln:#2a2e39;--ink:#eef0f5;--mut:#8a90a2;--li:#c6ff3d;--rd:#ff5468;--au:#ffc94a;--bl:#6aa8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--li);outline-offset:2px}
+[hidden]{display:none!important}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.home{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.home h1{font:700 clamp(40px,7vw,84px)/1 "Space Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-2px}
+.home h1 span{color:var(--li)}
+.home .lead{color:#c9cdd8;font-size:clamp(17px,2vw,20px);max-width:760px;margin:14px 0 26px}
+.home .lead b{color:var(--li)}
+.home h2{font-size:15px;color:var(--mut);margin:22px 0 10px;font-weight:600}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pick button{background:var(--p);border:2px solid var(--ln);border-radius:16px;padding:16px 18px;text-align:left;min-height:96px;transition:border-color .15s}
+.pick button b{display:block;font-size:21px}
+.pick button small{color:var(--mut);font-size:14px}
+.pick button.sel{border-color:var(--li);background:#1b2010}
+.pb{font:600 13px "JetBrains Mono",monospace;color:var(--au);margin-top:6px;display:block}
+.go{margin-top:26px;background:var(--li);color:#10140a;font:700 24px "Space Grotesk",system-ui,sans-serif;padding:16px 50px;border-radius:14px;min-height:60px;box-shadow:0 0 30px #c6ff3d44}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.rules div{background:var(--p);border-radius:14px;padding:14px 16px;color:#c9cdd8;font-size:15px}
+.rules b{color:var(--ink);display:block;margin-bottom:2px}
+@media(max-width:700px){.pick,.rules{grid-template-columns:1fr}}
+</style>
+<section class="home" id="home">
+  <h1>Speed run <span>CE</span></h1>
+  <p class="lead">Il Conto economico civilistico è smontato in voci. Rimettile <b>nella riga giusta</b> del CE riclassificato, più in fretta che puoi. Ogni voce sbagliata alla consegna costa <b>15 secondi</b> di penalità.</p>
+  <h2>1 · Esercizio del libro</h2>
+  <div class="pick" id="pex"></div>
+  <h2>2 · Configurazione</h2>
+  <div class="pick" id="pcf"></div>
+  <button class="go" id="go">Via! ▸</button>
+  <div class="rules">
+    <div><b>Come si sposta una voce</b>Tocca la voce, poi tocca la riga. Al computer puoi anche trascinarla. Tocca una voce già messa per riportarla indietro.</div>
+    <div><b>Quando hai finito</b>Premi «Consegna». Le voci sbagliate tornano indietro con la spiegazione e il cronometro aggiunge la penalità.</div>
+    <div><b>Parziali e record</b>Il tempo viene confrontato con il tuo record su questo dispositivo: verde se sei più veloce, rosso se sei più lento.</div>
+  </div>
+</section>
+
+<style>
+.run{padding:0 max(2vw,10px) 30px}
+.bar{position:sticky;top:0;z-index:5;background:#0d0e12f2;backdrop-filter:blur(6px);display:flex;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid var(--ln)}
+.tm{font:800 clamp(34px,6vw,64px)/1 "JetBrains Mono",monospace;color:var(--li);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.tm.pen{color:var(--rd)}
+.meta{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mut)}
+.meta b{color:var(--ink);font-size:17px}
+.splits{display:flex;gap:8px;flex-wrap:wrap}
+.splits div{background:var(--p);border-radius:10px;padding:6px 12px;font:600 13px "JetBrains Mono",monospace;color:var(--mut)}
+.splits div b{color:var(--ink)}
+.splits .up{color:var(--li)}.splits .dn{color:var(--rd)}
+.cons{margin-left:auto;background:var(--li);color:#10140a;font:700 18px "Space Grotesk",system-ui,sans-serif;padding:12px 24px;border-radius:12px;min-height:48px}
+.cons:disabled{background:var(--p2);color:var(--mut);cursor:not-allowed}
+.ab{background:var(--p);border-radius:10px;min-width:44px;min-height:44px}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;margin-top:14px;align-items:start}
+.tray{position:sticky;top:96px;background:var(--p);border-radius:16px;padding:14px}
+.tray h3,.sch h3{margin:0 0 10px;font-size:15px;color:var(--mut);font-weight:600}
+.tray h3 b,.sch h3 b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:calc(100vh - 190px);overflow:auto}
+.chip{background:var(--p2);border:2px solid var(--ln);border-radius:12px;padding:8px 12px;text-align:left;max-width:100%;touch-action:manipulation}
+.chip b{display:block;font-size:15px;line-height:1.25}
+.chip small{font:600 12px "JetBrains Mono",monospace;color:var(--mut)}
+.chip .am{color:var(--au)}
+.chip.sel{border-color:var(--li);background:#20280f;box-shadow:0 0 0 3px #c6ff3d33}
+.chip.bad{border-color:var(--rd);animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.empty{color:var(--li);font-weight:600}
+@media(max-width:600px){.splits{display:none}.tm{font-size:34px}.bar{gap:10px}.cons{padding:10px 16px}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.tray{position:sticky;top:86px;z-index:4;box-shadow:0 10px 20px #0009}.chips{max-height:28vh}}
+</style>
+<style>
+.sch{background:var(--p);border-radius:16px;padding:14px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 10px;border-radius:10px;border:2px dashed transparent;margin-bottom:3px;background:var(--p2);min-height:44px}
+.rw .lb{font-weight:600;font-size:15px}
+.rw .vl{font:600 15px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.rw .in{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.rw .in:empty{display:none}
+.rw .pl{background:#0d0e12;border:1px solid var(--ln);border-radius:8px;padding:3px 9px;font-size:13px;text-align:left}
+.rw .pl span{font-family:"JetBrains Mono",monospace;color:var(--au);margin-left:6px}
+.rw.tgt{cursor:pointer;border-color:#c6ff3d66}
+.rw.tgt:hover,.rw.over{background:#1f2614;border-color:var(--li)}
+.rw.sub{background:transparent;border:0;border-top:2px solid var(--ln);border-radius:0;min-height:36px;margin:4px 0}
+.rw.sub .lb{text-transform:uppercase;font-size:13px;letter-spacing:.5px;color:var(--li)}
+.rw.sub .vl{color:var(--li);font-weight:800}
+.rw .ar{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:8px}
+</style>
+<section class="run" id="run" hidden>
+  <div class="bar">
+    <span class="tm" id="tm">0:00.0</span>
+    <div class="meta"><b id="rt"></b><span id="rs"></span></div>
+    <div class="splits" id="spl"></div>
+    <button class="cons" id="cons" disabled>Consegna</button>
+    <button class="ab" id="ab" aria-label="Abbandona">✕</button>
+  </div>
+  <div class="grid">
+    <div class="tray"><h3>Voci da sistemare: <b id="left"></b></h3><div class="chips" id="chips"></div></div>
+    <div class="sch"><h3 id="sht"></h3><div id="rows"></div></div>
+  </div>
+</section>
+
+<style>
+.md{position:fixed;inset:0;z-index:9;background:#05060acc;display:flex;align-items:center;justify-content:center;padding:16px}
+.mdc{background:var(--p);border:1px solid var(--ln);border-radius:20px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:clamp(18px,3vw,30px)}
+.mdc h2{margin:0 0 6px;font-size:clamp(26px,4vw,38px)}
+.mdc .er{border-left:5px solid var(--rd);background:var(--p2);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px}
+.mdc .er b{display:block;font-size:16px}
+.mdc .er span{color:var(--mut)}
+.cd{font:800 clamp(120px,25vw,240px)/1 "JetBrains Mono",monospace;color:var(--li);animation:pp .9s}
+@keyframes pp{from{transform:scale(1.6);opacity:0}}
+.res{font:800 clamp(54px,10vw,96px)/1 "JetBrains Mono",monospace;color:var(--li);margin:10px 0}
+.chk{display:grid;gap:6px;margin:12px 0}
+.chk div{background:var(--p2);border-radius:10px;padding:8px 14px;font-size:15px}
+.chk div::before{content:"✓ ";color:var(--li);font-weight:700}
+.lbd{font:600 15px/1.9 "JetBrains Mono",monospace;margin:12px 0}
+.lbd i{font-style:normal;color:var(--au)}
+.ini{font:800 24px "JetBrains Mono",monospace;width:6em;text-align:center;text-transform:uppercase;background:#0d0e12;border:2px solid var(--li);color:var(--li);border-radius:10px;padding:8px}
+.row3{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sec{background:var(--p2);font:700 18px "Space Grotesk",system-ui,sans-serif;padding:14px 24px;border-radius:12px;min-height:52px}
+</style>
+<div class="md" id="md" hidden><div class="mdc" id="mdc"></div></div>
+
+<script>
+{
+const DATA={"56": {"title": "5.6 Simonetti", "va": [{"t": "Ricavi delle vendite e delle prestazioni", "c": "A.1", "a": 18015000, "amt": "18.015.000,00", "r": "ric", "w": "Sì: vendere i prodotti è il mestiere → caratteristica. Nel CE a valore aggiunto: prima riga, ricavi netti di vendita."}, {"t": "Variazioni delle rimanenze di prodotti", "c": "A.2", "a": -48450, "amt": "− 48.450,00", "r": "var", "w": "Sì: riguarda i prodotti che Simonetti fabbrica → caratteristica. Nel CE a valore aggiunto: «± variazione rimanenze prodotti», con il suo segno: − 48.450,00."}, {"t": "Incrementi di immobilizzazioni per lavori interni", "c": "A.4", "a": 300000, "amt": "300.000,00", "r": "inc", "w": "Sì: è produzione fatta con gli operai e le materie dell'impresa → caratteristica. Nel CE a valore aggiunto: si somma per arrivare al valore della produzione."}, {"t": "Altri ricavi e proventi", "c": "A.5", "a": 86400, "amt": "86.400,00", "r": "acc", "w": "No: il testo dice che sono ricavi della gestione accessoria (es. affitto di un immobile non usato) → accessoria. Nel CE a valore aggiunto: scende sotto il reddito operativo: «± gestione accessoria»."}, {"t": "Materie prime, sussidiarie, di consumo e merci", "c": "B.6", "a": -10499000, "amt": "10.499.000,00", "r": "mat", "w": "Sì: le materie servono a produrre → caratteristica. Nel CE a valore aggiunto: si comprano da altre imprese: costo esterno, riga materie."}, {"t": "Variazioni delle rimanenze di materie", "c": "B.11", "a": 105200, "amt": "− 105.200,00", "r": "mat", "w": "Sì: sono le materie della produzione → caratteristica. Nel CE a valore aggiunto: corregge gli acquisti: materie consumate 10.499.000 − 105.200 = 10.393.800,00."}, {"t": "Servizi", "c": "B.7", "a": -3296570, "amt": "3.296.570,00", "r": "ser", "w": "Sì: energia, trasporti, manutenzioni servono all'attività → caratteristica. Nel CE a valore aggiunto: pagati ad altre imprese: costo esterno, riga servizi."}, {"t": "Godimento di beni di terzi", "c": "B.8", "a": -960000, "amt": "960.000,00", "r": "god", "w": "Sì: capannone e macchinari servono a produrre → caratteristica. Nel CE a valore aggiunto: si pagano ad altri: costo esterno."}, {"t": "Oneri diversi di gestione caratteristici", "c": "B.14 (parte)", "a": -41800, "amt": "41.800,00", "r": "one", "w": "Sì, per 41.800,00: lo dice il testo → caratteristica. Nel CE a valore aggiunto: costo esterno (oneri diversi caratteristici)."}, {"t": "Oneri diversi di gestione accessori", "c": "B.14 (parte)", "a": -83400, "amt": "83.400,00", "r": "acc", "w": "No: il testo dice che 83.400,00 sono accessori → accessoria. Nel CE a valore aggiunto: sotto il reddito operativo: 86.400 − 83.400 = + 3.000,00."}, {"t": "Costi per il personale", "c": "B.9", "a": -1845760, "amt": "1.845.760,00", "r": "per", "w": "Sì → caratteristica. Nel CE a valore aggiunto: non è un costo esterno: si toglie dopo il valore aggiunto e si ottiene il MOL."}, {"t": "Ammortamenti", "c": "B.10 a-b", "a": -933700, "amt": "933.700,00", "r": "amm", "w": "Sì: i beni servono all'attività → caratteristica. Nel CE a valore aggiunto: si toglie dopo il MOL."}, {"t": "Svalutazione dei crediti", "c": "B.10 d", "a": -24250, "amt": "24.250,00", "r": "amm", "w": "Sì: i crediti nascono dalle vendite → caratteristica. Nel CE a valore aggiunto: dopo il MOL, con gli ammortamenti."}, {"t": "Altri accantonamenti", "c": "B.13", "a": -6500, "amt": "6.500,00", "r": "acn", "w": "Sì → caratteristica. Nel CE a valore aggiunto: dopo il MOL, riga accantonamenti."}, {"t": "Proventi e oneri finanziari", "c": "C.16 · C.17", "a": -15220, "amt": "5.100,00 · − 20.320,00", "r": "fin", "w": "Sono interessi, il prezzo del denaro → finanziaria. Nel CE a valore aggiunto: sotto il reddito operativo: 5.100 − 20.320 = − 15.220,00."}, {"t": "Imposte dell'esercizio", "c": "20)", "a": -254150, "amt": "− 254.150,00", "r": "imp", "w": "Imposte sul reddito → area imposte. Nel CE a valore aggiunto: ultima riga prima dell'utile."}], "cv": [{"t": "Ricavi delle vendite e delle prestazioni", "c": "A.1", "a": 18015000, "amt": "18.015.000,00", "r": "ric", "w": "Sì: vendere i prodotti è il mestiere → caratteristica. Nel CE a costo del venduto: prima riga, ricavi netti di vendita."}, {"t": "Variazioni delle rimanenze di prodotti", "c": "A.2", "a": -48450, "amt": "− 48.450,00", "r": "mag", "w": "Sì: riguarda i prodotti che Simonetti fabbrica → caratteristica. Nel CE a costo del venduto: dentro esistenze − rimanenze: aumenta il costo del venduto."}, {"t": "Incrementi di immobilizzazioni per lavori interni", "c": "A.4", "a": 300000, "amt": "300.000,00", "r": "inc", "w": "Sì: è produzione fatta con gli operai e le materie dell'impresa → caratteristica. Nel CE a costo del venduto: si toglie: quei costi non riguardano prodotti venduti."}, {"t": "Altri ricavi e proventi", "c": "A.5", "a": 86400, "amt": "86.400,00", "r": "acc", "w": "No: il testo dice che sono ricavi della gestione accessoria (es. affitto di un immobile non usato) → accessoria. Nel CE a costo del venduto: uguale: «± gestione accessoria»."}, {"t": "Materie prime, sussidiarie, di consumo e merci", "c": "B.6", "a": -10499000, "amt": "10.499.000,00", "r": "acq", "w": "Sì: le materie servono a produrre → caratteristica. Nel CE a costo del venduto: entra direttamente come acquisti, senza passare dalla tabella."}, {"t": "Variazioni delle rimanenze di materie", "c": "B.11", "a": 105200, "amt": "− 105.200,00", "r": "mag", "w": "Sì: sono le materie della produzione → caratteristica. Nel CE a costo del venduto: dentro esistenze − rimanenze: riduce il costo del venduto."}, {"t": "Servizi · quota industriale", "c": "B.7", "a": -2871000, "amt": "2.871.000,00", "r": "ind", "w": "Sì: energia, trasporti, manutenzioni servono all'attività → caratteristica. Nel CE a costo del venduto: si divide per funzione (tabella): 2.871.000 fabbrica · 297.100 vendita · 128.470 uffici."}, {"t": "Servizi · quota commerciale", "c": "B.7", "a": -297100, "amt": "297.100,00", "r": "com", "w": "Sì: energia, trasporti, manutenzioni servono all'attività → caratteristica. Nel CE a costo del venduto: si divide per funzione (tabella): 2.871.000 fabbrica · 297.100 vendita · 128.470 uffici."}, {"t": "Servizi · quota amministrativa", "c": "B.7", "a": -128470, "amt": "128.470,00", "r": "amm", "w": "Sì: energia, trasporti, manutenzioni servono all'attività → caratteristica. Nel CE a costo del venduto: si divide per funzione (tabella): 2.871.000 fabbrica · 297.100 vendita · 128.470 uffici."}, {"t": "Godimento di beni di terzi · quota industriale", "c": "B.8", "a": -780000, "amt": "780.000,00", "r": "ind", "w": "Sì: capannone e macchinari servono a produrre → caratteristica. Nel CE a costo del venduto: tabella: 780.000 industriali · 180.000 commerciali."}, {"t": "Godimento di beni di terzi · quota commerciale", "c": "B.8", "a": -180000, "amt": "180.000,00", "r": "com", "w": "Sì: capannone e macchinari servono a produrre → caratteristica. Nel CE a costo del venduto: tabella: 780.000 industriali · 180.000 commerciali."}, {"t": "Oneri diversi di gestione caratteristici", "c": "B.14 (parte)", "a": -41800, "amt": "41.800,00", "r": "amm", "w": "Sì, per 41.800,00: lo dice il testo → caratteristica. Nel CE a costo del venduto: tabella: amministrativi."}, {"t": "Oneri diversi di gestione accessori", "c": "B.14 (parte)", "a": -83400, "amt": "83.400,00", "r": "acc", "w": "No: il testo dice che 83.400,00 sono accessori → accessoria. Nel CE a costo del venduto: uguale: «± gestione accessoria»."}, {"t": "Costi per il personale · quota industriale", "c": "B.9", "a": -930000, "amt": "930.000,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: tabella: 930.000 operai · 215.760 venditori · 700.000 impiegati."}, {"t": "Costi per il personale · quota commerciale", "c": "B.9", "a": -215760, "amt": "215.760,00", "r": "com", "w": "Sì → caratteristica. Nel CE a costo del venduto: tabella: 930.000 operai · 215.760 venditori · 700.000 impiegati."}, {"t": "Costi per il personale · quota amministrativa", "c": "B.9", "a": -700000, "amt": "700.000,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a costo del venduto: tabella: 930.000 operai · 215.760 venditori · 700.000 impiegati."}, {"t": "Ammortamenti · quota industriale", "c": "B.10 a-b", "a": -700000, "amt": "700.000,00", "r": "ind", "w": "Sì: i beni servono all'attività → caratteristica. Nel CE a costo del venduto: dipende da dove lavora il bene: 700.000 fabbrica · 77.700 vendita · 156.000 uffici."}, {"t": "Ammortamenti · quota commerciale", "c": "B.10 a-b", "a": -77700, "amt": "77.700,00", "r": "com", "w": "Sì: i beni servono all'attività → caratteristica. Nel CE a costo del venduto: dipende da dove lavora il bene: 700.000 fabbrica · 77.700 vendita · 156.000 uffici."}, {"t": "Ammortamenti · quota amministrativa", "c": "B.10 a-b", "a": -156000, "amt": "156.000,00", "r": "amm", "w": "Sì: i beni servono all'attività → caratteristica. Nel CE a costo del venduto: dipende da dove lavora il bene: 700.000 fabbrica · 77.700 vendita · 156.000 uffici."}, {"t": "Svalutazione dei crediti", "c": "B.10 d", "a": -24250, "amt": "24.250,00", "r": "amm", "w": "Sì: i crediti nascono dalle vendite → caratteristica. Nel CE a costo del venduto: tabella: amministrativi (gestione dei clienti)."}, {"t": "Altri accantonamenti", "c": "B.13", "a": -6500, "amt": "6.500,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: tabella: industriali."}, {"t": "Proventi e oneri finanziari", "c": "C.16 · C.17", "a": -15220, "amt": "5.100,00 · − 20.320,00", "r": "fin", "w": "Sono interessi, il prezzo del denaro → finanziaria. Nel CE a costo del venduto: uguale."}, {"t": "Imposte dell'esercizio", "c": "20)", "a": -254150, "amt": "− 254.150,00", "r": "imp", "w": "Imposte sul reddito → area imposte. Nel CE a costo del venduto: ultima riga prima dell'utile."}]}, "57": {"title": "5.7 Gamma", "va": [{"t": "Prodotti c/vendite", "c": "Conto", "a": 3441599.8, "amt": "3.441.599,80", "r": "ric", "w": "Sì → caratteristica. Nel CE a valore aggiunto: prima riga, ricavi netti di vendita."}, {"t": "Prodotti c/esistenze iniziali · c/rimanenze finali", "c": "Conti", "a": 43200, "amt": "172.800,00 · 216.000,00", "r": "var", "w": "Sì: sono i prodotti dell'impresa → caratteristica. Nel CE a valore aggiunto: solo la differenza: 216.000 − 172.800 = + 43.200,00 nella variazione rimanenze prodotti."}, {"t": "Plusvalenze", "c": "Conto", "a": 3600, "amt": "3.600,00", "r": "acc", "w": "No: vendere beni usati non è il mestiere e il testo non la collega all'attività → accessoria (scelta dichiarata). Nel CE a valore aggiunto: «± gestione accessoria»."}, {"t": "Materie c/acquisti − Resi su acquisti", "c": "Conti", "a": -2567836.8, "amt": "2.592.000,00 − 24.163,20", "r": "mat", "w": "Sì → caratteristica. Nel CE a valore aggiunto: costo esterno: 2.592.000 − 24.163,20 = 2.567.836,80."}, {"t": "Materie c/esistenze iniziali · c/rimanenze finali", "c": "Conti", "a": 7200, "amt": "115.200,00 · 122.400,00", "r": "mat", "w": "Sì → caratteristica. Nel CE a valore aggiunto: materie consumate = 2.567.836,80 − 7.200 = 2.560.636,80."}, {"t": "Costi per servizi", "c": "Conto", "a": -159494.4, "amt": "159.494,40", "r": "ser", "w": "Sì → caratteristica. Nel CE a valore aggiunto: costo esterno, riga servizi."}, {"t": "Salari · oneri sociali · TFR", "c": "Conti", "a": -313229.33, "amt": "201.600 · 93.600 · 18.029,33", "r": "per", "w": "Sì → caratteristica. Nel CE a valore aggiunto: dopo il valore aggiunto → MOL."}, {"t": "Amm. fabbricati · automezzi", "c": "Conti", "a": -56016, "amt": "18.576,00 · 37.440,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a valore aggiunto: dopo il MOL."}, {"t": "Amm. impianti e macchinari · attrezzature industriali", "c": "Conti", "a": -81360, "amt": "55.440,00 · 25.920,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a valore aggiunto: dopo il MOL."}, {"t": "Amm. attrezzature commerciali · software · arredamento", "c": "Conti", "a": -35136, "amt": "10.800 · 7.776 · 16.560", "r": "amm", "w": "Sì → caratteristica. Nel CE a valore aggiunto: dopo il MOL: 35.136,00."}, {"t": "Svalutazione crediti · perdite su crediti · svalutazione", "c": "Conti", "a": -2383.2, "amt": "2.383,20", "r": "amm", "w": "Sì: i crediti nascono dalle vendite → caratteristica. Nel CE a valore aggiunto: svalutazione dopo il MOL (2.383,20); perdita tra i costi esterni come onere diverso (11.491,20)."}, {"t": "Svalutazione crediti · perdite su crediti · perdite", "c": "Conti", "a": -11491.2, "amt": "11.491,20", "r": "one", "w": "Sì: i crediti nascono dalle vendite → caratteristica. Nel CE a valore aggiunto: svalutazione dopo il MOL (2.383,20); perdita tra i costi esterni come onere diverso (11.491,20)."}, {"t": "Minusvalenze · sopravvenienze passive", "c": "Conti", "a": -3600, "amt": "2.160,00 · 1.440,00", "r": "one", "w": "Sì: la minusvalenza riguarda un computer della direzione commerciale → caratteristica. Nel CE a valore aggiunto: costi esterni (oneri diversi): 3.600,00."}, {"t": "Interessi attivi · interessi passivi", "c": "Conti", "a": -10238.4, "amt": "1.584,00 · 11.822,40", "r": "fin", "w": "Interessi → finanziaria. Nel CE a valore aggiunto: 1.584,00 − 11.822,40 = − 10.238,40, sotto il reddito operativo."}, {"t": "Imposte dell'esercizio", "c": "Conto", "a": -101347, "amt": "101.347,00", "r": "imp", "w": "→ area imposte. Nel CE a valore aggiunto: ultima riga prima dell'utile."}], "cv": [{"t": "Prodotti c/vendite", "c": "Conto", "a": 3441599.8, "amt": "3.441.599,80", "r": "ric", "w": "Sì → caratteristica. Nel CE a costo del venduto: prima riga, ricavi netti di vendita."}, {"t": "Prodotti c/esistenze iniziali · c/rimanenze finali", "c": "Conti", "a": 43200, "amt": "172.800,00 · 216.000,00", "r": "mag", "w": "Sì: sono i prodotti dell'impresa → caratteristica. Nel CE a costo del venduto: esistenze + 172.800,00 e rimanenze − 216.000,00."}, {"t": "Plusvalenze", "c": "Conto", "a": 3600, "amt": "3.600,00", "r": "acc", "w": "No: vendere beni usati non è il mestiere e il testo non la collega all'attività → accessoria (scelta dichiarata). Nel CE a costo del venduto: «± gestione accessoria»."}, {"t": "Materie c/acquisti − Resi su acquisti", "c": "Conti", "a": -2567836.8, "amt": "2.592.000,00 − 24.163,20", "r": "acq", "w": "Sì → caratteristica. Nel CE a costo del venduto: acquisti netti, direttamente nel costo del venduto."}, {"t": "Materie c/esistenze iniziali · c/rimanenze finali", "c": "Conti", "a": 7200, "amt": "115.200,00 · 122.400,00", "r": "mag", "w": "Sì → caratteristica. Nel CE a costo del venduto: esistenze + 115.200,00 · rimanenze − 122.400,00."}, {"t": "Costi per servizi · quota industriale", "c": "Conto", "a": -89800, "amt": "89.800,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: 89.800,00 industriali · 69.694,40 commerciali (regola d del testo)."}, {"t": "Costi per servizi · quota commerciale", "c": "Conto", "a": -69694.4, "amt": "69.694,40", "r": "com", "w": "Sì → caratteristica. Nel CE a costo del venduto: 89.800,00 industriali · 69.694,40 commerciali (regola d del testo)."}, {"t": "Salari · oneri sociali · TFR · quota industriale", "c": "Conti", "a": -250583.46, "amt": "250.583,46", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: 80% industriali 250.583,46 · 10% commerciali 31.322,93 · 10% amministrativi 31.322,94."}, {"t": "Salari · oneri sociali · TFR · quota commerciale", "c": "Conti", "a": -31322.93, "amt": "31.322,93", "r": "com", "w": "Sì → caratteristica. Nel CE a costo del venduto: 80% industriali 250.583,46 · 10% commerciali 31.322,93 · 10% amministrativi 31.322,94."}, {"t": "Salari · oneri sociali · TFR · quota amministrativa", "c": "Conti", "a": -31322.94, "amt": "31.322,94", "r": "amm", "w": "Sì → caratteristica. Nel CE a costo del venduto: 80% industriali 250.583,46 · 10% commerciali 31.322,93 · 10% amministrativi 31.322,94."}, {"t": "Amm. fabbricati · automezzi", "c": "Conti", "a": -56016, "amt": "18.576,00 · 37.440,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: industriali 56.016,00 (regola a)."}, {"t": "Amm. impianti e macchinari · attrezzature industriali", "c": "Conti", "a": -81360, "amt": "55.440,00 · 25.920,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: industriali 81.360,00: servono a produrre."}, {"t": "Amm. attrezzature commerciali · software · arredamento · quota commerciale", "c": "Conti", "a": -10800, "amt": "10.800,00", "r": "com", "w": "Sì → caratteristica. Nel CE a costo del venduto: commerciali 10.800,00 · amministrativi 24.336,00 (regola a)."}, {"t": "Amm. attrezzature commerciali · software · arredamento · quota amministrativa", "c": "Conti", "a": -24336, "amt": "24.336,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a costo del venduto: commerciali 10.800,00 · amministrativi 24.336,00 (regola a)."}, {"t": "Svalutazione crediti · perdite su crediti", "c": "Conti", "a": -13874.4, "amt": "2.383,20 · 11.491,20", "r": "amm", "w": "Sì: i crediti nascono dalle vendite → caratteristica. Nel CE a costo del venduto: tutte e due amministrativi: 13.874,40 (regola c)."}, {"t": "Minusvalenze · sopravvenienze passive · quota commerciale", "c": "Conti", "a": -2160, "amt": "2.160,00", "r": "com", "w": "Sì: la minusvalenza riguarda un computer della direzione commerciale → caratteristica. Nel CE a costo del venduto: minusvalenza commerciali 2.160,00 · sopravvenienze amministrativi 1.440,00 (scelta)."}, {"t": "Minusvalenze · sopravvenienze passive · quota amministrativa", "c": "Conti", "a": -1440, "amt": "1.440,00", "r": "amm", "w": "Sì: la minusvalenza riguarda un computer della direzione commerciale → caratteristica. Nel CE a costo del venduto: minusvalenza commerciali 2.160,00 · sopravvenienze amministrativi 1.440,00 (scelta)."}, {"t": "Interessi attivi · interessi passivi", "c": "Conti", "a": -10238.4, "amt": "1.584,00 · 11.822,40", "r": "fin", "w": "Interessi → finanziaria. Nel CE a costo del venduto: uguale."}, {"t": "Imposte dell'esercizio", "c": "Conto", "a": -101347, "amt": "101.347,00", "r": "imp", "w": "→ area imposte. Nel CE a costo del venduto: ultima riga prima dell'utile."}]}, "58": {"title": "5.8 Mattei", "va": [{"t": "Prodotti c/vendite − Resi su vendite", "c": "Conti", "a": 5762451, "amt": "5.810.000 − 47.549", "r": "ric", "w": "Sì → caratteristica. Nel CE a valore aggiunto: ricavi netti: 5.810.000 − 47.549 = 5.762.451,00."}, {"t": "Prodotti in lavorazione: esistenze · rimanenze", "c": "Conti", "a": 26000, "amt": "70.000,00 · 96.000,00", "r": "var", "w": "Sì → caratteristica. Nel CE a valore aggiunto: + 26.000,00 nella variazione rimanenze prodotti."}, {"t": "Prodotti finiti: esistenze · rimanenze", "c": "Conti", "a": -16000, "amt": "120.000,00 · 104.000,00", "r": "var", "w": "Sì → caratteristica. Nel CE a valore aggiunto: − 16.000,00: con i semilavorati fa + 10.000,00."}, {"t": "Materie c/acquisti − Resi su acquisti", "c": "Conti", "a": -3604852, "amt": "3.640.000 − 35.148", "r": "mat", "w": "Sì → caratteristica. Nel CE a valore aggiunto: costo esterno: 3.640.000 − 35.148 = 3.604.852,00."}, {"t": "Materie: esistenze · rimanenze", "c": "Conti", "a": -40500, "amt": "124.000,00 · 83.500,00", "r": "mat", "w": "Sì → caratteristica. Nel CE a valore aggiunto: materie consumate = 3.604.852 + 40.500 = 3.645.352,00."}, {"t": "Trasporti · energia · consulenze · manutenzioni · commissioni · tenuta c/c", "c": "Conti", "a": -402808, "amt": "402.808,00 in tutto", "r": "ser", "w": "Sì → caratteristica. Nel CE a valore aggiunto: costo esterno, riga servizi: 402.808,00."}, {"t": "Canoni di leasing", "c": "Conto", "a": -19200, "amt": "19.200,00", "r": "god", "w": "Sì → caratteristica. Nel CE a valore aggiunto: costo esterno, godimento beni di terzi."}, {"t": "Salari · oneri sociali · TFR", "c": "Conti", "a": -1338071, "amt": "938.250 · 318.411 · 81.410", "r": "per", "w": "Sì → caratteristica. Nel CE a valore aggiunto: dopo il valore aggiunto → MOL."}, {"t": "Amm. software · fabbricati · attrezzature industriali · arredamento", "c": "Conti", "a": -149715, "amt": "6.750 · 72.900 · 54.675 · 15.390", "r": "amm", "w": "Sì → caratteristica. Nel CE a valore aggiunto: dopo il MOL."}, {"t": "Svalutazione crediti", "c": "Conto", "a": -7088, "amt": "7.088,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a valore aggiunto: dopo il MOL, con gli ammortamenti."}, {"t": "Oneri fiscali diversi · perdite su crediti", "c": "Conti", "a": -6000, "amt": "500,00 · 5.500,00", "r": "one", "w": "Sì: sono nella tabella del libro → caratteristica. Nel CE a valore aggiunto: costi esterni (oneri diversi): 6.000,00."}, {"t": "Minusvalenze · sopravvenienze passive", "c": "Conti", "a": -9450, "amt": "6.750,00 · 2.700,00", "r": "acc", "w": "Non sono nella tabella del libro → accessoria. Nel CE a valore aggiunto: sotto il reddito operativo: − 9.450,00."}, {"t": "Interessi attivi · interessi passivi", "c": "Conti", "a": -34610, "amt": "1.960,00 · 36.570,00", "r": "fin", "w": "Interessi → finanziaria. Nel CE a valore aggiunto: − 34.610,00, sotto il reddito operativo."}, {"t": "Imposte dell'esercizio", "c": "Conto", "a": -47595, "amt": "47.595,00", "r": "imp", "w": "→ area imposte. Nel CE a valore aggiunto: ultima riga prima dell'utile."}], "cv": [{"t": "Prodotti c/vendite − Resi su vendite", "c": "Conti", "a": 5762451, "amt": "5.810.000 − 47.549", "r": "ric", "w": "Sì → caratteristica. Nel CE a costo del venduto: uguale."}, {"t": "Prodotti in lavorazione: esistenze · rimanenze", "c": "Conti", "a": 26000, "amt": "70.000,00 · 96.000,00", "r": "mag", "w": "Sì → caratteristica. Nel CE a costo del venduto: esistenze + 70.000,00 · rimanenze − 96.000,00."}, {"t": "Prodotti finiti: esistenze · rimanenze", "c": "Conti", "a": -16000, "amt": "120.000,00 · 104.000,00", "r": "mag", "w": "Sì → caratteristica. Nel CE a costo del venduto: esistenze + 120.000,00 · rimanenze − 104.000,00."}, {"t": "Materie c/acquisti − Resi su acquisti", "c": "Conti", "a": -3604852, "amt": "3.640.000 − 35.148", "r": "acq", "w": "Sì → caratteristica. Nel CE a costo del venduto: acquisti netti, direttamente."}, {"t": "Materie: esistenze · rimanenze", "c": "Conti", "a": -40500, "amt": "124.000,00 · 83.500,00", "r": "mag", "w": "Sì → caratteristica. Nel CE a costo del venduto: esistenze + 124.000,00 · rimanenze − 83.500,00."}, {"t": "Trasporti · energia · consulenze · manutenzioni · commissioni · tenuta c/c · quota industriale", "c": "Conti", "a": -265350, "amt": "265.350,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: 265.350 industriali · 100.000 commerciali · 37.458 amministrativi."}, {"t": "Trasporti · energia · consulenze · manutenzioni · commissioni · tenuta c/c · quota commerciale", "c": "Conti", "a": -100000, "amt": "100.000,00", "r": "com", "w": "Sì → caratteristica. Nel CE a costo del venduto: 265.350 industriali · 100.000 commerciali · 37.458 amministrativi."}, {"t": "Trasporti · energia · consulenze · manutenzioni · commissioni · tenuta c/c · quota amministrativa", "c": "Conti", "a": -37458, "amt": "37.458,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a costo del venduto: 265.350 industriali · 100.000 commerciali · 37.458 amministrativi."}, {"t": "Canoni di leasing", "c": "Conto", "a": -19200, "amt": "19.200,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: industriali 19.200,00."}, {"t": "Salari · oneri sociali · TFR · quota industriale", "c": "Conti", "a": -700000, "amt": "700.000,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: 700.000 industriali · 38.071 commerciali · 600.000 amministrativi."}, {"t": "Salari · oneri sociali · TFR · quota commerciale", "c": "Conti", "a": -38071, "amt": "38.071,00", "r": "com", "w": "Sì → caratteristica. Nel CE a costo del venduto: 700.000 industriali · 38.071 commerciali · 600.000 amministrativi."}, {"t": "Salari · oneri sociali · TFR · quota amministrativa", "c": "Conti", "a": -600000, "amt": "600.000,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a costo del venduto: 700.000 industriali · 38.071 commerciali · 600.000 amministrativi."}, {"t": "Amm. software · fabbricati · attrezzature industriali · arredamento · quota industriale", "c": "Conti", "a": -124675, "amt": "124.675,00", "r": "ind", "w": "Sì → caratteristica. Nel CE a costo del venduto: 124.675 industriali · 9.650 commerciali · 15.390 amministrativi."}, {"t": "Amm. software · fabbricati · attrezzature industriali · arredamento · quota commerciale", "c": "Conti", "a": -9650, "amt": "9.650,00", "r": "com", "w": "Sì → caratteristica. Nel CE a costo del venduto: 124.675 industriali · 9.650 commerciali · 15.390 amministrativi."}, {"t": "Amm. software · fabbricati · attrezzature industriali · arredamento · quota amministrativa", "c": "Conti", "a": -15390, "amt": "15.390,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a costo del venduto: 124.675 industriali · 9.650 commerciali · 15.390 amministrativi."}, {"t": "Svalutazione crediti", "c": "Conto", "a": -7088, "amt": "7.088,00", "r": "amm", "w": "Sì → caratteristica. Nel CE a costo del venduto: amministrativi."}, {"t": "Oneri fiscali diversi · perdite su crediti", "c": "Conti", "a": -6000, "amt": "500,00 · 5.500,00", "r": "amm", "w": "Sì: sono nella tabella del libro → caratteristica. Nel CE a costo del venduto: amministrativi."}, {"t": "Minusvalenze · sopravvenienze passive", "c": "Conti", "a": -9450, "amt": "6.750,00 · 2.700,00", "r": "acc", "w": "Non sono nella tabella del libro → accessoria. Nel CE a costo del venduto: uguale."}, {"t": "Interessi attivi · interessi passivi", "c": "Conti", "a": -34610, "amt": "1.960,00 · 36.570,00", "r": "fin", "w": "Interessi → finanziaria. Nel CE a costo del venduto: uguale."}, {"t": "Imposte dell'esercizio", "c": "Conto", "a": -47595, "amt": "47.595,00", "r": "imp", "w": "→ area imposte. Nel CE a costo del venduto: ultima riga prima dell'utile."}]}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eu=v=>Math.abs(v).toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sg=v=>(v<0?"− ":"+ ")+eu(v);
+const AREA={car:"#6aa8ff",acc:"#ff9a4a",fin:"#4ddb8f",imp:"#9aa0b0",cv:"#e0b13a"};
+const ROWS={
+ va:[["ric","Ricavi netti di vendita","car"],["var","Variazione rimanenze prodotti","car"],["inc","Incrementi di immobilizzazioni","car"],["=","Valore della produzione"],
+  ["mat","Materie consumate","car"],["ser","Servizi","car"],["god","Godimento beni di terzi","car"],["one","Oneri diversi caratteristici","car"],["=","Valore aggiunto"],
+  ["per","Costi del personale","car"],["=","Margine operativo lordo (MOL)"],["amm","Ammortamenti e svalutazioni","car"],["acn","Accantonamenti","car"],["=","Reddito operativo"],
+  ["acc","Gestione accessoria","acc"],["fin","Gestione finanziaria","fin"],["=","Risultato prima delle imposte"],["imp","Imposte dell'esercizio","imp"],["=","Utile dell'esercizio"]],
+ cv:[["ric","Ricavi netti di vendita","car"],["mag","Esistenze − rimanenze (magazzino)","cv"],["acq","Acquisti netti di materie","cv"],["ind","Costi industriali","cv"],["inc","Incrementi di immobilizzazioni (in meno)","cv"],["=cv","Costo del venduto"],
+  ["=","Margine lordo"],["com","Costi commerciali","car"],["amm","Costi amministrativi","car"],["=","Reddito operativo"],
+  ["acc","Gestione accessoria","acc"],["fin","Gestione finanziaria","fin"],["=","Risultato prima delle imposte"],["imp","Imposte dell'esercizio","imp"],["=","Utile dell'esercizio"]]};
+const CVB=["mag","acq","ind","inc"];
+const CFG=[["va","Valore aggiunto","Solo il CE a valore aggiunto"],["cv","Costo del venduto","Solo il CE a ricavi e costo del venduto"],["all","Completa","Prima il valore aggiunto, poi il costo del venduto: come in verifica"]];
+let ex="56",cfg="va";
+const store=()=>{try{return JSON.parse(localStorage.getItem("srce")||"{}")}catch(e){return {}}};
+const put=o=>{try{localStorage.setItem("srce",JSON.stringify(o))}catch(e){}};
+const fmt=ms=>{const s=ms/1000,m=Math.floor(s/60),r=s-m*60;return `${m}:${r<10?"0":""}${r.toFixed(1)}`};
+const key=()=>ex+"_"+cfg;
+
+function home(){
+  $("#home").hidden=false;$("#run").hidden=true;$("#md").hidden=true;
+  const st=store();
+  $("#pex").innerHTML=Object.entries(DATA).map(([k,d])=>`<button data-k="${k}" class="${k===ex?"sel":""}"><b>${d.title}</b><small>${d.va.length} voci nel CE a VA · ${d.cv.length} nel CE a costo del venduto</small></button>`).join("");
+  $("#pcf").innerHTML=CFG.map(c=>{const b=(st.lb||{})[ex+"_"+c[0]];return `<button data-k="${c[0]}" class="${c[0]===cfg?"sel":""}"><b>${c[1]}</b><small>${c[2]}</small>${b&&b.length?`<span class="pb">Record: ${fmt(b[0].t)} (${esc(b[0].n)})</span>`:""}</button>`}).join("");
+}
+$("#pex").onclick=e=>{const b=e.target.closest("button");if(b){ex=b.dataset.k;home();}};
+$("#pcf").onclick=e=>{const b=e.target.closest("button");if(b){cfg=b.dataset.k;home();}};
+
+let R=null,raf=0;
+function countdown(){
+  $("#md").hidden=false;let n=3;
+  const tick=()=>{if(n===0){$("#md").hidden=true;begin();return;}$("#mdc").innerHTML=`<div style="text-align:center"><div class="cd" key="${n}">${n}</div><p>${DATA[ex].title} · ${CFG.find(c=>c[0]===cfg)[1]}</p></div>`;n--;setTimeout(tick,800);};
+  tick();
+}
+$("#go").onclick=countdown;
+function begin(){
+  const phases=cfg==="all"?["va","cv"]:[cfg];
+  R={phases,pi:0,t0:performance.now(),pen:0,errs:[],splits:[],sel:null,done:false};
+  $("#home").hidden=true;$("#run").hidden=false;$("#rt").textContent=DATA[ex].title;
+  phase();cancelAnimationFrame(raf);raf=requestAnimationFrame(clock);
+}
+function phase(){
+  const p=R.phases[R.pi],d=DATA[ex][p];
+  R.items=d.map((x,i)=>({...x,id:i,at:null})).sort(()=>Math.random()-.5);
+  R.sel=null;
+  $("#rs").textContent=p==="va"?"CE a valore aggiunto":"CE a ricavi e costo del venduto";
+  $("#sht").innerHTML=`Schema: <b>${p==="va"?"CE a valore aggiunto":"CE a ricavi e costo del venduto"}</b>`;
+  render();
+}
+const now=()=>performance.now()-R.t0+R.pen;
+function clock(){if(R&&!R.done){$("#tm").textContent=fmt(now());}raf=requestAnimationFrame(clock);}
+function splitsHtml(){
+  const pb=((store().lb||{})[key()]||[])[0];
+  return R.phases.map((p,i)=>{const nm=p==="va"?"Valore aggiunto":"Costo del venduto";const t=R.splits[i];
+    if(t==null)return `<div>${nm} <b>—</b></div>`;
+    let d="";if(pb&&pb.sp&&pb.sp[i]!=null){const df=t-pb.sp[i];d=` <span class="${df<=0?"up":"dn"}">${df<=0?"−":"+"}${(Math.abs(df)/1000).toFixed(1)}</span>`;}
+    return `<div>${nm} <b>${fmt(t)}</b>${d}</div>`}).join("");
+}
+function render(){
+  const p=R.phases[R.pi],rows=ROWS[p];
+  const free=R.items.filter(x=>x.at==null);
+  $("#left").textContent=free.length;
+  $("#chips").innerHTML=free.length?free.map(x=>`<button class="chip${R.sel===x.id?" sel":""}${x.bad?" bad":""}" draggable="true" data-id="${x.id}"><b>${esc(x.t)}</b><small>${esc(x.c)} · <span class="am">${esc(x.amt)}</span></small></button>`).join(""):`<p class="empty">Tutte le voci sono nello schema: premi «Consegna».</p>`;
+  const sum={};for(const x of R.items)if(x.at)sum[x.at]=(sum[x.at]||0)+x.a;
+  let cum=0;const o=[];
+  for(const [k,lab,ar] of rows){
+    if(k==="=cv"){const v=-CVB.reduce((s,c)=>s+(sum[c]||0),0);o.push(`<div class="rw sub"><span class="lb">= ${lab}</span><span class="vl">${eu(v)}</span></div>`);continue;}
+    if(k==="="){o.push(`<div class="rw sub"><span class="lb">= ${lab}</span><span class="vl">${(cum<0?"− ":"")+eu(cum)}</span></div>`);continue;}
+    const v=sum[k]||0;cum+=v;
+    const shown=sum[k]==null?"":(p==="cv"&&CVB.includes(k)?sg(-v):sg(v));
+    const pl=R.items.filter(x=>x.at===k).map(x=>`<button class="pl" data-id="${x.id}" aria-label="Togli ${esc(x.t)}">${esc(x.t)}<span>${esc(x.amt)}</span></button>`).join("");
+    o.push(`<div class="rw${R.sel!=null?" tgt":""}" data-k="${k}"><span class="lb"><i class="ar" style="background:${AREA[ar]}"></i>${lab}</span><span class="vl">${shown}</span><div class="in">${pl}</div></div>`);
+  }
+  $("#rows").innerHTML=o.join("");
+  $("#cons").disabled=free.length>0;
+  $("#spl").innerHTML=splitsHtml();
+  $(".tray").style.top=($(".bar").offsetHeight+6)+"px";
+}
+$("#chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const id=+c.dataset.id;R.sel=R.sel===id?null:id;render();});
+$("#rows").addEventListener("click",e=>{
+  const pl=e.target.closest(".pl");if(pl&&R.sel==null){const it=R.items.find(x=>x.id===+pl.dataset.id);it.at=null;R.sel=null;render();return;}
+  const rw=e.target.closest(".rw[data-k]");if(rw&&R.sel!=null){place(R.sel,rw.dataset.k);}
+});
+function place(id,k){const it=R.items.find(x=>x.id===id);if(!it)return;it.at=k;it.bad=false;R.sel=null;render();}
+$("#chips").addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(!c)return;e.dataTransfer.setData("text/plain",c.dataset.id);R.sel=+c.dataset.id;});
+$("#rows").addEventListener("dragover",e=>{const rw=e.target.closest(".rw[data-k]");if(rw){e.preventDefault();for(const r of document.querySelectorAll(".rw.over"))r.classList.remove("over");rw.classList.add("over");}});
+$("#rows").addEventListener("drop",e=>{const rw=e.target.closest(".rw[data-k]");if(!rw)return;e.preventDefault();place(+e.dataTransfer.getData("text/plain"),rw.dataset.k);});
+$("#cons").onclick=()=>{
+  const wrong=R.items.filter(x=>x.at!==x.r);
+  if(wrong.length){
+    R.pen+=15000*wrong.length;
+    for(const w of wrong){R.errs.push(w);w.at=null;w.bad=true;}
+    $("#tm").classList.add("pen");setTimeout(()=>$("#tm").classList.remove("pen"),900);
+    render();
+    $("#md").hidden=false;
+    $("#mdc").innerHTML=`<h2 style="color:var(--rd)">+${wrong.length*15} secondi</h2><p>${wrong.length===1?"Una voce è":"Sono "+wrong.length+" voci"} nella riga sbagliata: ${wrong.length===1?"è tornata":"sono tornate"} tra le voci da sistemare. Il cronometro continua.</p>
+      ${wrong.map(w=>`<div class="er"><b>${esc(w.t)}</b><span>${esc(w.w)}</span></div>`).join("")}<div class="row3"><button class="go" id="ok" style="margin:0">Riprova ▸</button></div>`;
+    $("#ok").onclick=()=>{$("#md").hidden=true;};$("#ok").focus();
+    return;
+  }
+  R.splits[R.pi]=now();
+  if(R.pi<R.phases.length-1){R.pi++;phase();return;}
+  finish();
+};
+function finish(){
+  R.done=true;const T=now();$("#tm").textContent=fmt(T);render();
+  const st=store();st.lb=st.lb||{};const lb=st.lb[key()]||[];
+  const qual=lb.length<5||T<lb[lb.length-1].t,isPb=!lb.length||T<lb[0].t;
+  const d=DATA[ex],ro=x=>{let s=0;for(const it of d[x]){if(["acc","fin","imp"].includes(it.r))continue;s+=it.a;}return s};
+  const ut=d.va.reduce((s,x)=>s+x.a,0);
+  const chk=[];
+  if(R.phases.includes("va"))chk.push(`Reddito operativo nel CE a valore aggiunto: ${eu(ro("va"))}`);
+  if(R.phases.includes("cv"))chk.push(`Reddito operativo nel CE a costo del venduto: ${eu(ro("cv"))}`);
+  if(R.phases.length===2)chk.push("I due redditi operativi sono uguali");
+  chk.push(`Utile dell'esercizio: ${eu(ut)}, uguale al CE civilistico`);
+  const errU=[...new Map(R.errs.map(e=>[e.t,e])).values()];
+  $("#md").hidden=false;
+  $("#mdc").innerHTML=`<h2>${isPb?"Nuovo record!":"Arrivato!"}</h2><div class="res">${fmt(T)}</div>
+   <p>${d.title} · ${CFG.find(c=>c[0]===cfg)[1]} · penalità ${R.pen/1000} s</p>
+   <div class="chk">${chk.map(c=>`<div>${c}</div>`).join("")}</div>
+   ${qual?`<p>Entri in classifica: scrivi le tue iniziali</p><input class="ini" id="ini" maxlength="3" aria-label="Iniziali" autocomplete="off"> <button class="sec" id="sv">Salva</button>`:""}
+   <div class="lbd" id="lbd">${lbHtml(lb)}</div>
+   ${errU.length?`<h3 style="margin:14px 0 4px">Da ripassare</h3>${errU.map(w=>`<div class="er"><b>${esc(w.t)}</b><span>${esc(w.w)}</span></div>`).join("")}`:""}
+   <div class="row3"><button class="go" id="again" style="margin:0">Rigioca ▸</button><button class="sec" id="menu">Cambia esercizio</button></div>`;
+  $("#again").onclick=()=>{$("#md").hidden=true;countdown();};
+  $("#menu").onclick=home;
+  const sv=$("#sv");
+  if(sv){$("#ini").focus();const save=()=>{const n=($("#ini").value||"???").toUpperCase().slice(0,3);const s2=store();s2.lb=s2.lb||{};const l=s2.lb[key()]||[];l.push({n,t:T,sp:R.splits.slice()});l.sort((a,b)=>a.t-b.t);s2.lb[key()]=l.slice(0,5);put(s2);$("#lbd").innerHTML=lbHtml(s2.lb[key()]);sv.remove();$("#ini").remove();};
+    sv.onclick=save;$("#ini").onkeydown=e=>{if(e.key==="Enter")save();};}
+}
+const lbHtml=lb=>lb&&lb.length?`CLASSIFICA SU QUESTO DISPOSITIVO<br>${lb.map((x,i)=>`${i+1}. <i>${esc(x.n)}</i> ${fmt(x.t)}`).join("<br>")}`:"";
+$("#ab").onclick=()=>{R.done=true;home();};
+home();
+}
+</script>
+</body>
+</html>
