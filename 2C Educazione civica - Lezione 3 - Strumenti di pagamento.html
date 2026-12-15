@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2C Educazione civica · Lezione 3: Gli strumenti di pagamento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Nunito+Sans:wght@400..800&display=swap">
+<style>*{box-sizing:border-box;margin:0}html,body{background:#0F1626;height:100%;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none !important}
+section.on{display:flex !important}aside{display:none}
+#nav{position:fixed;right:16px;bottom:12px;color:#C9D3E6;font:14px Arial;opacity:.7}
+@media print{html,body{overflow:visible;background:none}#stage{position:static;transform:none!important}section{position:relative;display:flex!important;break-after:page}#nav{display:none}@page{size:1920px 1080px;margin:0}}
+section{background:#F7F5EF;color:#1F2A44;font-family:'Nunito Sans', Arial, sans-serif;padding:80px 128px 140px;display:flex;flex-direction:column;gap:24px}
+svg{flex-shrink:0}
+.foot{flex-shrink:0}
+section.dark{background:#1F2A44;color:#F7F5EF}
+section.accent{background:#F2A65A;color:#1F2A44}
+section.center{justify-content:center}
+.kicker{font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#B4541A}
+section.dark .kicker{color:#F2A65A}
+section.accent .kicker{color:#1F2A44}
+h1{font-family:'Rubik', Arial, sans-serif;font-size:96px;font-weight:700;line-height:1.05}
+h2{font-family:'Rubik', Arial, sans-serif;font-size:56px;font-weight:600;line-height:1.1}
+.lead{font-size:34px;line-height:1.4}
+section.dark .lead{color:#C9D3E6}
+.txt{font-size:28px;line-height:1.4}
+.foot{position:absolute;left:128px;bottom:56px;width:1664px;font-size:24px;color:#6E6A60}
+section.dark .foot{color:#A9B4CC}
+section.accent .foot{color:#1F2A44}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px}
+.side{display:grid;grid-template-columns:1fr 620px;gap:48px;align-items:center}
+.col{display:flex;flex-direction:column;gap:20px}
+.card{display:flex;flex-direction:column;gap:12px;background:#FFFDF8;border:1px solid #E2DDD0;border-radius:20px;padding:28px}
+section.dark .card{background:#2B3858;border:1px solid #2B3858}
+.card h3{font-size:30px;font-weight:800;color:#2F5D8C;line-height:1.2}
+section.dark .card h3{color:#F2A65A}
+.card .ct{font-size:26px;line-height:1.4;color:#1F2A44}
+section.dark .card .ct{color:#E6EAF2}
+.card .big{font-family:'Rubik', Arial, sans-serif;font-size:46px;font-weight:700;color:#B4541A;line-height:1.1}
+section.dark .card .big{color:#F7F5EF}
+.note{display:flex;flex-direction:column;gap:8px;background:#DCE6F3;border-radius:20px;padding:24px 32px}
+.hl{display:flex;flex-direction:column;gap:8px;background:#F2A65A;border-radius:20px;padding:24px 32px}
+.warn{display:flex;flex-direction:column;gap:8px;background:#FBE3D2;border:2px solid #B4541A;border-radius:20px;padding:24px 32px}
+.nt{font-size:27px;line-height:1.4;color:#1F2A44}
+.nh{font-size:28px;font-weight:800;color:#1F2A44}
+.warn .nh{color:#9A4312}
+.formula{display:flex;flex-direction:column;gap:12px;background:#1F2A44;border-radius:20px;padding:30px 40px}
+.fx{font-family:'Rubik', Arial, sans-serif;font-size:40px;font-weight:600;line-height:1.35;color:#F7F5EF}
+.fx .o{color:#F2A65A}
+.testo{display:flex;flex-direction:column;gap:8px;background:#FFFDF8;border:1px solid #E2DDD0;border-left:10px solid #2F5D8C;border-radius:16px;padding:22px 30px}
+.tt{font-size:26px;line-height:1.4;color:#1F2A44}
+.th{font-size:24px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#2F5D8C}
+table.tab{border-collapse:collapse;width:100%}
+table.tab th{background:#1F2A44;color:#F7F5EF;font-size:25px;font-weight:700;padding:12px 18px;text-align:left}
+table.tab td{font-size:25px;line-height:1.3;padding:12px 18px;border-bottom:1px solid #E2DDD0;color:#1F2A44;background:#FFFDF8}
+table.tab tr.tot td{font-weight:800;background:#EFEADF}
+</style></head><body><div id="stage"><section id="cover" class="dark center">
+<p class="kicker">2C AFM · Educazione civica · Lezione 3 di 3</p>
+<h1>Contanti, carte, app: come paghi?</h1>
+<div class="side"><p class="lead">Gli strumenti di pagamento: come funzionano, quale scegliere e come difendersi dalle truffe.</p><svg aria-label="Una carta di pagamento e uno smartphone con pagamento riuscito" width="620" height="330" viewBox="0 0 620 330" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="70" width="380" height="230" rx="26" fill="#F2A65A"/><rect x="60" y="120" width="70" height="52" rx="8" fill="#1F2A44"/><text x="60" y="240" font-family="Rubik, Arial" font-size="34" font-weight="700" fill="#1F2A44" text-anchor="start">1234 5678 9012</text><text x="60" y="282" font-family="Nunito Sans, Arial" font-size="24" font-weight="700" fill="#1F2A44" text-anchor="start">CARTA</text><rect x="440" y="20" width="160" height="300" rx="26" fill="#2F5D8C" stroke="#F7F5EF" stroke-width="8"/><circle cx="520" cy="150" r="44" fill="#F7F5EF"/><path d="M498 150 L515 168 L545 133" fill="none" stroke="#2F5D8C" stroke-width="10"/><text x="520" y="250" font-family="Nunito Sans, Arial" font-size="28" font-weight="700" fill="#F7F5EF" text-anchor="middle">Pagato</text></svg></div>
+<p class="foot">2C · Educazione civica · Lezione 3 · Competenza n. 8</p>
+</section>
+<section id="ponte" class="">
+<p class="kicker">Dove eravamo rimasti</p>
+<h2>Le lezioni 1 e 2 in 30 secondi</h2>
+<div class="grid3"><div class="card"><h3>Risparmio</h3><p class="ct">La parte del reddito che non spendi. Si mette da parte <b>subito</b>.</p></div><div class="card"><h3>Interesse</h3><p class="ct">Il compenso che ricevi se depositi i soldi, o che paghi se li chiedi in prestito.</p></div><div class="card"><h3>Inflazione</h3><p class="ct">I prezzi salgono e gli stessi soldi comprano <b>meno</b>. Oggi in Italia è al 5,5%.</p></div></div><div class="hl"><p class="nh">Oggi: il momento in cui i soldi escono</p><p class="nt">Hai guadagnato, risparmiato, difeso i tuoi soldi dall’inflazione. Ora li <b>spendi</b>: con che cosa? E come eviti di perderli?</p></div><div class="note"><p class="nh">Il compito della volta scorsa</p><p class="nt">Quante volte questa settimana avete pagato senza toccare una moneta? Con che cosa?</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+<aside>Raccogliere le risposte alla lavagna: carta, telefono, app, contanti. Servono per la slide successiva.</aside>
+</section>
+<section id="hook" class="">
+<p class="kicker">Partiamo da te</p>
+<h2>I soldi sono diventati invisibili</h2>
+<div class="grid3"><div class="card"><h3>Ieri</h3><p class="big">Contanti</p><p class="ct">Il portafoglio si svuota: vedi le banconote andare via e capisci subito quanto hai speso.</p></div><div class="card"><h3>Oggi</h3><p class="big">Contactless</p><p class="ct">Avvicini la carta o il telefono: «bip» e hai pagato. Non vedi niente uscire.</p></div><div class="card"><h3>Domani?</h3><p class="big">Un clic</p><p class="ct">Paghi con un clic, con la faccia, con l’orologio. Sempre più veloce.</p></div></div><div class="note"><p class="nh">Il problema</p><p class="nt">Più pagare è facile e veloce, più è facile <b>perdere il conto</b> di quanto si spende. Con i contanti vedi il portafoglio svuotarsi; con la carta no.</p></div><div class="hl"><p class="nh">La domanda di oggi</p><p class="nt">Quale strumento conviene usare, in quale situazione, e come si fa a non farsi rubare i soldi?</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="obiettivi" class="">
+<p class="kicker">Alla fine dell’ora</p>
+<h2>Che cosa saprai fare</h2>
+<div class="grid3"><div class="card"><h3>1</h3><p class="ct">Riconoscere i principali <b>strumenti di pagamento</b>.</p></div><div class="card"><h3>2</h3><p class="ct">Capire che cosa vuol dire <b>tracciabile</b> e perché è importante per tutti.</p></div><div class="card"><h3>3</h3><p class="ct">Distinguere carta di <b>debito</b>, di <b>credito</b> e <b>prepagata</b>.</p></div><div class="card"><h3>4</h3><p class="ct">Leggere un <b>IBAN</b> e capire come funziona un bonifico.</p></div><div class="card"><h3>5</h3><p class="ct">Riconoscere i rischi delle <b>rate</b> «compra ora, paghi dopo».</p></div><div class="card"><h3>6</h3><p class="ct">Riconoscere una <b>truffa</b> e sapere cosa fare se perdi la carta.</p></div></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="mappa" class="">
+<p class="kicker">Parte 1 · La mappa</p>
+<h2>Tutti i modi per pagare</h2>
+<table class="tab"><tr><th>Strumento</th><th>Come funziona</th><th>Adatto per</th></tr><tr><td><b>Contanti</b></td><td>Consegni banconote e monete</td><td>Piccole spese</td></tr><tr><td><b>Carta di debito</b></td><td>I soldi escono subito dal tuo conto</td><td>Spese di tutti i giorni</td></tr><tr><td><b>Carta di credito</b></td><td>Paghi adesso, l’addebito arriva il mese dopo</td><td>Viaggi, acquisti importanti</td></tr><tr><td><b>Carta prepagata</b></td><td>Spendi solo ciò che hai caricato prima</td><td>Ragazzi, acquisti online</td></tr><tr><td><b>Bonifico</b></td><td>Sposti denaro da un conto a un altro</td><td>Affitto, stipendio, fatture</td></tr><tr><td><b>App e smartphone</b></td><td>Paghi con il telefono collegato a una carta o a un conto</td><td>Negozi, scambi tra amici</td></tr><tr><td><b>Assegno, RiBa, cambiale</b></td><td>Strumenti usati soprattutto tra imprese</td><td>Li studierete in Economia aziendale</td></tr></table><div class="note"><p class="nh">Strumento di pagamento</p><p class="nt">È il <b>mezzo</b> con cui si trasferisce denaro da chi paga a chi riceve.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="tracc" class="">
+<p class="kicker">Parte 1 · Una parola chiave</p>
+<h2>Tracciabile: che cosa vuol dire?</h2>
+<p class="txt">Un pagamento è <b>tracciabile</b> quando lascia una <b>traccia</b>: si sa chi ha pagato, chi ha ricevuto, quanto e quando. Carte, bonifici e app sono tracciabili; i contanti no.</p><div class="grid2"><div class="card"><h3>Perché conviene a te</h3><p class="ct">Hai la <b>prova</b> di aver pagato: se il venditore dice di non aver ricevuto i soldi, il movimento sul conto lo smentisce.</p></div><div class="card"><h3>Perché conviene a tutti</h3><p class="ct">Rende più difficile l’<b>evasione fiscale</b> (non pagare le tasse) e il <b>riciclaggio</b> (rendere «puliti» soldi guadagnati con reati).</p></div></div><div class="hl"><p class="nh">Perché è educazione civica</p><p class="nt">Le tasse pagano scuole, ospedali, trasporti. Chi evade le fa pagare agli altri. I pagamenti tracciabili sono uno strumento di <b>legalità</b>.</p></div><div class="note"><p class="nh">E lo scontrino?</p><p class="nt">Chiedilo sempre: è la prova dell’acquisto, serve per la garanzia e fa pagare al negozio le tasse dovute.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="contanti" class="">
+<p class="kicker">Parte 1 · I contanti</p>
+<h2>Banconote e monete</h2>
+<div class="grid2"><div class="card"><h3>Vantaggi</h3><p class="ct">Accettati quasi ovunque, immediati, funzionano senza internet e senza costi. Vedi subito quanto stai spendendo.</p></div><div class="card"><h3>Svantaggi</h3><p class="ct">Se li perdi o te li rubano, sono persi per sempre. Non si usano online. Non lasciano prova del pagamento.</p></div></div><div class="formula"><p class="fx">Limite in Italia: <span class="o">vietato pagare in contanti da 5.000,00 € in su</span></p></div><div class="note"><p class="nh">Perché esiste un limite?</p><p class="nt">Proprio per la tracciabilità: chi paga grandi somme deve usare strumenti che lasciano traccia. Il limite vale per un pagamento <b>tra due persone</b> o tra una persona e un’impresa.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="frazio" class="">
+<p class="kicker">Prova tu</p>
+<h2>Si può fare?</h2>
+<div class="testo"><p class="th">Il caso</p><p class="tt">Luca, 19 anni, compra un’auto usata da 6.000,00 €. Il venditore propone: «Dammi 3.000 € in contanti oggi e 3.000 € in contanti domani, così stiamo sotto il limite.» Si può fare?</p></div><div class="warn"><p class="nh">No</p><p class="nt">Dividere <b>apposta</b> lo stesso pagamento in più parti per restare sotto il limite si chiama <b>frazionamento artificioso</b> ed è vietato. Si rischia una multa, sia chi paga sia chi riceve.</p></div><div class="hl"><p class="nh">Che cosa deve fare Luca</p><p class="nt">Pagare con uno strumento tracciabile, per esempio un <b>bonifico</b>, scrivendo nella causale «Acquisto auto usata targa …». Così ha anche la prova del pagamento.</p></div><div class="note"><p class="nh">E se pagasse 4.000 € in contanti in un’unica volta?</p><p class="nt">Si può: 4.000 € è sotto il limite. Il problema non è il contante in sé, ma superare il limite o aggirarlo.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+<aside>Far votare la classe prima di mostrare la risposta.</aside>
+</section>
+<section id="carte" class="">
+<p class="kicker">Parte 2 · Le carte</p>
+<h2>Debito, credito, prepagata</h2>
+<table class="tab"><tr><th></th><th>Carta di debito</th><th>Carta di credito</th><th>Carta prepagata</th></tr><tr><td><b>Da dove escono i soldi</b></td><td>Dal tuo conto</td><td>Li anticipa la banca</td><td>Dalla carta, caricata prima</td></tr><tr><td><b>Quando paghi</b></td><td>Subito</td><td>Il mese dopo</td><td>Prima, quando la carichi</td></tr><tr><td><b>Serve un conto?</b></td><td>Sì</td><td>Di solito sì</td><td>No</td></tr><tr><td><b>Puoi spendere più di quello che hai?</b></td><td>Di norma no</td><td>Sì, fino a un limite</td><td>No</td></tr><tr><td><b>Rischio principale</b></td><td>Svuotare il conto</td><td>Spendere soldi che non hai</td><td>Perdere solo ciò che hai caricato</td></tr><tr class="tot"><td><b>In una parola</b></td><td><b>Pago ora</b></td><td><b>Pago dopo</b></td><td><b>Pago prima</b></td></tr></table><div class="note"><p class="nh">Come ricordarle</p><p class="nt">Debito = il <b>debito</b> lo paghi subito. Credito = la banca ti fa <b>credito</b>, cioè si fida e anticipa. Prepagata = hai <b>pre</b>-pagato.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="ragazzi" class="">
+<p class="kicker">Parte 2 · E tu?</p>
+<h2>La carta giusta a 15 anni</h2>
+<div class="side"><div class="col"><p class="txt">A 15 anni la carta più adatta è di solito la <b>prepagata</b>, che si attiva con il consenso dei genitori.</p><p class="txt">Puoi spendere solo quello che è stato caricato: se finisce, la carta si ferma. Non puoi andare «in rosso».</p><p class="txt">Se la perdi o te la rubano, al massimo perdi la somma che c’era sopra.</p></div><svg aria-label="Carta prepagata con un indicatore del saldo" width="620" height="280" viewBox="0 0 620 280" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="30" width="540" height="220" rx="26" fill="#2F5D8C"/><text x="80" y="95" font-family="Nunito Sans, Arial" font-size="30" font-weight="700" fill="#F7F5EF" text-anchor="start">PREPAGATA</text><rect x="80" y="150" width="460" height="40" rx="20" fill="#1F2A44"/><rect x="80" y="150" width="190" height="40" rx="20" fill="#F2A65A"/><text x="80" y="230" font-family="Nunito Sans, Arial" font-size="28" font-weight="700" fill="#F7F5EF" text-anchor="start">Saldo: 40 € su 100 €</text></svg></div><div class="hl"><p class="nh">Un buon allenamento</p><p class="nt">Una prepagata usata con un budget (lezione 1) insegna a controllare le spese: ogni mese carichi una cifra e impari a farla bastare.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="revolving" class="">
+<p class="kicker">Parte 2 · Attenzione</p>
+<h2>La carta di credito revolving</h2>
+<p class="txt">Con alcune carte di credito puoi rimborsare ciò che hai speso <b>a rate</b>, un po’ al mese. Si chiamano <b>revolving</b>. Sembra comodo, ma sul debito che resta si pagano <b>interessi alti</b>.</p><div class="testo"><p class="th">Esempio (con un tasso ipotetico)</p><p class="tt">Marco spende 1.000 € con una carta revolving con TAEG del 18%. Se il debito restasse di 1.000 € per un anno intero, quanto pagherebbe di interessi?</p></div><table class="tab"><tr><th>Passo</th><th>Calcolo</th><th>Risultato</th><th>Perché</th></tr><tr><td>Costo per un anno</td><td>1.000 × 18 × 1 : 100</td><td>180,00 €</td><td>Stessa formula dell’interesse della lezione 1</td></tr></table><div class="warn"><p class="nh">Il rischio</p><p class="nt">Con rate piccole il debito scende pianissimo e intanto si continua a spendere: è uno dei modi più facili per <b>indebitarsi</b> senza accorgersene.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="pin" class="">
+<p class="kicker">Parte 2 · La sicurezza della carta</p>
+<h2>PIN, contactless e telefono</h2>
+<div class="grid3"><div class="card"><h3>PIN</h3><p class="big">1234</p><p class="ct">Il <b>codice segreto</b> della carta. Va <b>imparato a memoria</b>: mai scriverlo sulla carta o tenerlo nel portafoglio.</p></div><div class="card"><h3>Contactless</h3><p class="big">Bip</p><p class="ct">Avvicini la carta al lettore. Per piccole cifre, di solito fino a 50 €, il PIN spesso non viene chiesto.</p></div><div class="card"><h3>Telefono e orologio</h3><p class="big">Wallet</p><p class="ct">La carta viene «copiata» nel telefono in modo protetto. Per pagare serve sbloccarlo con impronta, volto o codice.</p></div></div><div class="hl"><p class="nh">Il telefono è un portafoglio</p><p class="nt">Se paghi con il telefono, proteggilo come un portafoglio: blocco schermo sempre attivo e codice che conosci solo tu.</p></div><div class="note"><p class="nh">Le notifiche</p><p class="nt">Attiva le notifiche dell’app della banca: ogni pagamento ti arriva sul telefono e ti accorgi subito di una spesa che non hai fatto tu.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="bonifico" class="">
+<p class="kicker">Parte 3 · Il bonifico</p>
+<h2>Da un conto a un altro</h2>
+<p class="txt"><b>Bonifico</b>: l’ordine che dai alla tua banca di <b>trasferire</b> una somma sul conto di un’altra persona. Servono: nome di chi riceve (<b>beneficiario</b>), <b>IBAN</b>, importo e <b>causale</b> (il motivo del pagamento).</p><svg aria-label="Struttura dell IBAN italiano di 27 caratteri" width="1664" height="180" viewBox="0 0 1664 180" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="10" width="170" height="84" rx="12" fill="#1F2A44"/><text x="85.0" y="66" font-family="Rubik, Arial" font-size="36" font-weight="700" fill="#F7F5EF" text-anchor="middle">IT</text><text x="85.0" y="135" font-family="Nunito Sans, Arial" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="middle">Paese</text><text x="85.0" y="170" font-family="Nunito Sans, Arial" font-size="24" font-weight="600" fill="#6E6A60" text-anchor="middle">2 lettere</text><rect x="190" y="10" width="190" height="84" rx="12" fill="#2F5D8C"/><text x="285.0" y="66" font-family="Rubik, Arial" font-size="36" font-weight="700" fill="#F7F5EF" text-anchor="middle">60</text><text x="285.0" y="135" font-family="Nunito Sans, Arial" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="middle">Controllo</text><text x="285.0" y="170" font-family="Nunito Sans, Arial" font-size="24" font-weight="600" fill="#6E6A60" text-anchor="middle">2 cifre</text><rect x="400" y="10" width="150" height="84" rx="12" fill="#B4541A"/><text x="475.0" y="66" font-family="Rubik, Arial" font-size="36" font-weight="700" fill="#F7F5EF" text-anchor="middle">X</text><text x="475.0" y="135" font-family="Nunito Sans, Arial" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="middle">CIN</text><text x="475.0" y="170" font-family="Nunito Sans, Arial" font-size="24" font-weight="600" fill="#6E6A60" text-anchor="middle">1 lettera</text><rect x="570" y="10" width="280" height="84" rx="12" fill="#F2A65A"/><text x="710.0" y="66" font-family="Rubik, Arial" font-size="36" font-weight="700" fill="#1F2A44" text-anchor="middle">05428</text><text x="710.0" y="135" font-family="Nunito Sans, Arial" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="middle">ABI = banca</text><text x="710.0" y="170" font-family="Nunito Sans, Arial" font-size="24" font-weight="600" fill="#6E6A60" text-anchor="middle">5 cifre</text><rect x="870" y="10" width="280" height="84" rx="12" fill="#F7BE85"/><text x="1010.0" y="66" font-family="Rubik, Arial" font-size="36" font-weight="700" fill="#1F2A44" text-anchor="middle">11101</text><text x="1010.0" y="135" font-family="Nunito Sans, Arial" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="middle">CAB = filiale</text><text x="1010.0" y="170" font-family="Nunito Sans, Arial" font-size="24" font-weight="600" fill="#6E6A60" text-anchor="middle">5 cifre</text><rect x="1170" y="10" width="494" height="84" rx="12" fill="#DCE6F3"/><text x="1417.0" y="66" font-family="Rubik, Arial" font-size="36" font-weight="700" fill="#1F2A44" text-anchor="middle">000000123456</text><text x="1417.0" y="135" font-family="Nunito Sans, Arial" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="middle">Numero di conto</text><text x="1417.0" y="170" font-family="Nunito Sans, Arial" font-size="24" font-weight="600" fill="#6E6A60" text-anchor="middle">12 caratteri</text></svg><div class="note"><p class="nh">L’IBAN è l’«indirizzo» del conto</p><p class="nt">In Italia ha <b>27 caratteri</b>: 2 + 2 + 1 + 5 + 5 + 12. Quello disegnato qui è solo un esempio. Puoi darlo a chi deve <b>mandarti</b> soldi: non serve per prenderteli.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="tipi" class="">
+<p class="kicker">Parte 3 · Quanto ci mette</p>
+<h2>Ordinario, istantaneo e il controllo del nome</h2>
+<div class="grid3"><div class="card"><h3>Bonifico ordinario</h3><p class="big">1 giorno</p><p class="ct">Di solito arriva entro il <b>giorno lavorativo successivo</b>.</p></div><div class="card"><h3>Bonifico istantaneo</h3><p class="big">10 secondi</p><p class="ct">Arriva in circa <b>10 secondi</b>, a qualsiasi ora. Per legge non può costare più di quello ordinario. Una volta partito <b>non si annulla</b>.</p></div><div class="card"><h3>Controllo del nome</h3><p class="big">Verifica</p><p class="ct">Prima di inviare, la banca verifica se <b>nome e IBAN corrispondono</b> e ti avvisa se qualcosa non torna.</p></div></div><div class="warn"><p class="nh">Attenzione all’istantaneo</p><p class="nt">Proprio perché è veloce e non si annulla, è il preferito dei truffatori. Prima di mandare soldi a qualcuno che non conosci, fermati e controlla.</p></div><div class="hl"><p class="nh">La causale serve</p><p class="nt">«Affitto dicembre», «Regalo per Giulia», «Acquisto bici usata»: la causale spiega il pagamento e lo rende chiaro anche dopo mesi.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="app" class="">
+<p class="kicker">Parte 3 · Tra amici</p>
+<h2>Dividere la pizza con un’app</h2>
+<div class="testo"><p class="th">Il caso</p><p class="tt">Siete in 4 in pizzeria e il conto è di 52,00 €. Paga Sara con la carta, gli altri le mandano la loro parte con un’app di pagamento.</p></div><table class="tab"><tr><th>Passo</th><th>Calcolo</th><th>Risultato</th></tr><tr><td>Quota di ciascuno</td><td>52 : 4</td><td>13,00 €</td></tr><tr><td>Quanto riceve Sara</td><td>13 × 3</td><td>39,00 €</td></tr><tr><td>Controllo</td><td>39 + 13 (la sua parte)</td><td>52,00 €</td></tr></table><div class="grid2"><div class="note"><p class="nh">Vantaggi</p><p class="nt">Veloce, tracciabile, niente resti da cercare.</p></div><div class="warn"><p class="nh">Attenzione</p><p class="nt">Se sbagli persona, riavere i soldi non è automatico: devi chiederli tu. Controlla sempre nome e importo prima di inviare.</p></div></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="bnpl" class="">
+<p class="kicker">Parte 3 · Compra ora, paga dopo</p>
+<h2>La trappola delle piccole rate</h2>
+<p class="txt"><b>BNPL</b> (dall’inglese <i>Buy Now Pay Later</i>): ricevi subito il prodotto e lo paghi in 3 o 4 rate, spesso senza interessi. È comodo, ma è <b>un debito</b>.</p><div class="grid3"><div class="card"><h3>Perché attira</h3><p class="ct">Paghi una cifra piccola e hai tutto subito: il cervello vede 30 €, non 90 €.</p></div><div class="card"><h3>Dov’è il rischio</h3><p class="ct">Le rate si <b>sommano</b>. Se salti un pagamento puoi pagare penali e avere problemi con prestiti futuri.</p></div><div class="card"><h3>Chi può usarlo</h3><p class="ct">Solo chi è <b>maggiorenne</b>, perché firma un contratto di credito.</p></div></div><div class="note"><p class="nh">Le regole nuove</p><p class="nt">Dal 20 novembre 2026 quasi tutti i BNPL sono <b>credito al consumo</b>: chi li concede deve informarti bene e controllare che tu possa pagare.</p></div><div class="hl"><p class="nh">Prima di cliccare su «3 rate»</p><p class="nt">Somma <b>tutte</b> le rate che hai già aperto. Se non hai i soldi per comprarlo oggi, chiediti se li avrai davvero fra un mese.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="davide" class="">
+<p class="kicker">Parte 3 · Esempio svolto</p>
+<h2>Le quattro spese di Davide</h2>
+<div class="testo"><p class="th">Il caso</p><p class="tt">Davide ha 19 anni e guadagna 120,00 € al mese con un lavoretto. In una settimana compra quattro cose, tutte in 3 rate mensili. Quanto gli resta ogni mese?</p></div><table class="tab"><tr><th>Acquisto</th><th>Prezzo</th><th>Rata mensile (prezzo : 3)</th></tr><tr><td>Cuffie</td><td>90,00 €</td><td>30,00 €</td></tr><tr><td>Scarpe</td><td>120,00 €</td><td>40,00 €</td></tr><tr><td>Felpa</td><td>60,00 €</td><td>20,00 €</td></tr><tr><td>Videogioco</td><td>75,00 €</td><td>25,00 €</td></tr><tr class="tot"><td><b>Totale</b></td><td>345,00 €</td><td>115,00 €</td></tr></table><div class="warn"><p class="nh">Il risultato: 120,00 − 115,00 = 5,00 €</p><p class="nt">Ogni rata sembra piccola, ma insieme si mangiano quasi tutto. A Davide restano 5 € al mese per tre mesi: niente risparmio, niente uscite, niente imprevisti.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="truffe" class="">
+<p class="kicker">Parte 4 · Le truffe</p>
+<h2>I trucchi più usati</h2>
+<div class="grid2"><div class="card"><h3>Phishing</h3><p class="ct">Una <b>e-mail</b> falsa che sembra della banca: «Il tuo conto è bloccato, clicca qui». Il link porta a un sito copia che ruba i dati.</p></div><div class="card"><h3>Smishing</h3><p class="ct">Lo stesso trucco con un <b>SMS</b> o WhatsApp: «Il tuo pacco è fermo, paga 1,99 €».</p></div><div class="card"><h3>Vishing</h3><p class="ct">Una <b>telefonata</b>: un finto operatore della banca ti mette fretta e ti chiede i codici o di «spostare i soldi su un conto sicuro».</p></div><div class="card"><h3>Finto venditore o finto amico</h3><p class="ct">Un annuncio a un prezzo incredibile che chiede di pagare fuori dal sito; un «amico» con un numero nuovo che chiede soldi urgenti.</p></div></div><div class="note"><p class="nh">Perché funzionano?</p><p class="nt">Non perché le persone siano stupide, ma perché i truffatori sono bravi a mettere <b>fretta</b> e <b>paura</b>. Chi ha fretta non ragiona.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="sms" class="">
+<p class="kicker">Prova tu</p>
+<h2>Trova i segnali della truffa</h2>
+<div class="side" style="grid-template-columns:760px 1fr"><svg aria-label="Esempio di SMS truffa inventato: pacco in giacenza, paga 1,99 euro entro 24 ore con un link" width="760" height="300" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="760" height="300" rx="28" fill="#DCE6F3"/><text x="30" y="50" font-family="Nunito Sans, Arial" font-size="26" font-weight="600" fill="#6E6A60" text-anchor="start">Da: +44 7700 900123</text><rect x="30" y="75" width="700" height="190" rx="22" fill="#FFFDF8" stroke="#E2DDD0"/><text x="55" y="125" font-family="Nunito Sans, Arial" font-size="28" font-weight="600" fill="#1F2A44" text-anchor="start">Il tuo pacco è in giacenza. Paga 1,99 €</text><text x="55" y="170" font-family="Nunito Sans, Arial" font-size="28" font-weight="600" fill="#1F2A44" text-anchor="start">entro 24 ore o verrà restituito:</text><text x="55" y="220" font-family="Nunito Sans, Arial" font-size="28" font-weight="700" fill="#2F5D8C" text-anchor="start">pacchi-consegna-xyz.info/paga</text></svg><div class="col"><p class="txt">Questo SMS è <b>inventato</b> per l’esercizio. Quanti segnali di truffa trovi?</p><div class="hl"><p class="nh">Che cosa fare</p><p class="nt">Non cliccare. Se aspetti un pacco, controlla dall’app o dal sito <b>ufficiale</b> del corriere.</p></div></div></div><table class="tab"><tr><th>Segnale</th><th>Perché è sospetto</th></tr><tr><td>Numero straniero e sconosciuto</td><td>I corrieri non scrivono da numeri casuali</td></tr><tr><td>«Entro 24 ore»</td><td>La <b>fretta</b> serve a non farti pensare</td></tr><tr><td>Cifra piccola: 1,99 €</td><td>Sembra innocua, ma ti chiedono i <b>dati della carta</b></td></tr><tr><td>Link strano</td><td>Non è il sito del corriere: è una copia per rubare i dati</td></tr></table>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+<aside>Coprire la tabella e far trovare i segnali alla classe, poi mostrarla.</aside>
+</section>
+<section id="regole" class="">
+<p class="kicker">Parte 4 · Le regole d’oro</p>
+<h2>Come non farsi fregare</h2>
+<div class="grid3"><div class="card"><h3>Fretta</h3><p class="big">1</p><p class="ct">Chi ti mette fretta («entro un’ora!») vuole che tu non ragioni. Fermati.</p></div><div class="card"><h3>Paura o premio</h3><p class="big">2</p><p class="ct">«Conto bloccato», «multa», «hai vinto»: emozioni forti sono un campanello d’allarme.</p></div><div class="card"><h3>Codici</h3><p class="big">3</p><p class="ct">La banca <b>non chiede mai</b> PIN, password o codici per telefono, SMS, e-mail o chat.</p></div></div><div class="hl"><p class="nh">La regola che salva</p><p class="nt">Nel dubbio: <b>chiudi</b> la chiamata o il messaggio e contatta tu la banca, usando il numero sul retro della carta o l’app ufficiale.</p></div><div class="note"><p class="nh">Parlane</p><p class="nt">Se ti arriva qualcosa di strano, parlane con un genitore o un adulto di fiducia prima di fare qualsiasi cosa. Non c’è niente di cui vergognarsi.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="smarrita" class="">
+<p class="kicker">Parte 4 · Che cosa fare</p>
+<h2>Ho perso la carta! (o vedo una spesa non mia)</h2>
+<div class="grid4"><div class="card"><h3>Blocca</h3><p class="big">1</p><p class="ct">Subito, dall’app o dal numero verde della banca.</p></div><div class="card"><h3>Denuncia</h3><p class="big">2</p><p class="ct">Alle Forze dell’ordine, se c’è furto o frode.</p></div><div class="card"><h3>Contesta</h3><p class="big">3</p><p class="ct">Chiedi alla banca il rimborso delle spese non tue.</p></div><div class="card"><h3>Reclama</h3><p class="big">4</p><p class="ct">Se la banca dice no: reclamo scritto, poi Arbitro Bancario Finanziario.</p></div></div><table class="tab"><tr><th>Quando è avvenuta la spesa non tua</th><th>Quanto perdi al massimo</th></tr><tr><td><b>Prima</b> di bloccare la carta</td><td><b>50,00 €</b></td></tr><tr><td><b>Dopo</b> averla bloccata</td><td><b>0,00 €</b></td></tr><tr><td>Hai agito con <b>colpa grave</b> (es. PIN scritto sulla carta, codici dati a uno sconosciuto)</td><td><b>Anche tutto</b>: nessuna tutela</td></tr></table><div class="note"><p class="nh">Esempio</p><p class="nt">Rubano la carta a Nadia: spendono 300 € <b>prima</b> che la blocchi e 100 € <b>dopo</b>. Nadia era stata attenta: perde al massimo 50 €. La banca le restituisce 250 + 100 = <b>350 €</b>.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="scegli" class="">
+<p class="kicker">Prova tu</p>
+<h2>Quale strumento useresti?</h2>
+<table class="tab"><tr><th>Situazione</th><th>Strumento</th><th>Perché</th></tr><tr><td>Un caffè da 1,30 €</td><td>Contanti o carta</td><td>Piccola spesa: vanno bene entrambi</td></tr><tr><td>Un gioco online da 20 €, hai 15 anni</td><td>Carta prepagata</td><td>Rischi solo la somma caricata</td></tr><tr><td>L’affitto di 700 € ogni mese</td><td>Bonifico</td><td>Tracciabile e con causale: è la prova del pagamento</td></tr><tr><td>Un’auto usata da 6.000 €</td><td>Bonifico</td><td>I contanti sono vietati da 5.000 € in su</td></tr><tr><td>Dividere la pizza con gli amici</td><td>App di pagamento</td><td>Immediata, tra persone</td></tr><tr><td>Scarpe da 120 €, ma ne hai 50</td><td><b>Aspettare</b> e risparmiare</td><td>Non si fa un debito per un desiderio</td></tr></table><div class="hl"><p class="nh">Come si sceglie</p><p class="nt">Guarda sempre quattro cose: <b>importo</b>, <b>costo</b>, <b>sicurezza</b> e <b>traccia</b> del pagamento.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+<aside>Coprire le colonne 2 e 3 e far rispondere la classe riga per riga.</aside>
+</section>
+<section id="kit" class="">
+<p class="kicker">Parte 4 · Da fare oggi</p>
+<h2>Il tuo kit di sicurezza</h2>
+<div class="grid3"><div class="card"><h3>PIN a memoria</h3><p class="ct">Mai scritto sulla carta, nel portafoglio o nelle note del telefono.</p></div><div class="card"><h3>Notifiche attive</h3><p class="ct">Ogni pagamento ti arriva sul telefono: scopri subito una spesa strana.</p></div><div class="card"><h3>Password diverse</h3><p class="ct">Una per ogni servizio importante, mai la data di nascita.</p></div><div class="card"><h3>Doppio controllo</h3><p class="ct">Attiva l’accesso in due passaggi (codice o impronta) dove puoi.</p></div><div class="card"><h3>Siti sicuri</h3><p class="ct">Non salvare la carta su siti che non conosci; compra da negozi affidabili.</p></div><div class="card"><h3>Controlla i movimenti</h3><p class="ct">Una volta a settimana guarda l’elenco dei pagamenti nell’app.</p></div></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="mappa2" class="dark">
+<p class="kicker">Il riassunto dell’ora</p>
+<h2>Tutto quello che abbiamo visto</h2>
+<div class="grid3"><div class="card"><h3>Gli strumenti</h3><p class="ct">Tracciabile = lascia una prova</p><p class="ct">Contanti: vietati da 5.000 € in su</p><p class="ct">Debito = ora, credito = dopo, prepagata = prima</p><p class="ct">Revolving: interessi alti</p></div><div class="card"><h3>Bonifico e rate</h3><p class="ct">IBAN italiano: 27 caratteri</p><p class="ct">Istantaneo: 10 secondi, non si annulla</p><p class="ct">La causale spiega il pagamento</p><p class="ct">BNPL = è un debito: somma le rate</p></div><div class="card"><h3>Sicurezza</h3><p class="ct">Fretta, paura, codici = truffa</p><p class="ct">La banca non chiede mai il PIN</p><p class="ct">Carta persa: blocca subito</p><p class="ct">Prima del blocco perdi al massimo 50 €</p></div></div><div class="hl"><p class="nh">Il filo delle tre lezioni</p><p class="nt">Guadagno → risparmio (lezione 1) → difendo i soldi dall’inflazione (lezione 2) → li spendo in modo sicuro e responsabile (lezione 3).</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="parolechiave" class="">
+<p class="kicker">Da sapere per la verifica</p>
+<h2>Le parole di oggi</h2>
+<table class="tab"><tr><th>Parola</th><th>Significato</th></tr><tr><td><b>Strumento di pagamento</b></td><td>Il mezzo con cui si trasferisce denaro</td></tr><tr><td><b>Tracciabile</b></td><td>Pagamento che lascia una prova</td></tr><tr><td><b>Carta di debito</b></td><td>I soldi escono subito dal conto</td></tr><tr><td><b>Carta di credito</b></td><td>La banca anticipa, si paga il mese dopo</td></tr><tr><td><b>Carta prepagata</b></td><td>Si spende solo ciò che si è caricato</td></tr><tr><td><b>IBAN</b></td><td>Il codice di 27 caratteri che identifica un conto</td></tr><tr><td><b>Causale</b></td><td>Il motivo scritto nel bonifico</td></tr><tr><td><b>BNPL</b></td><td>Compra ora, paga dopo: acquisto a rate</td></tr><tr><td><b>Phishing</b></td><td>Messaggio falso per rubare dati e codici</td></tr></table>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+<section id="casa" class="">
+<p class="kicker">Verso la verifica</p>
+<h2>Come prepararti</h2>
+<div class="testo"><p class="th">Consegna</p><p class="tt">Ripassa le tre lezioni sulle slide e sul quaderno. Per ogni lezione sappi: 1) le <b>definizioni</b> delle parole chiave; 2) i <b>calcoli</b> svolti in classe (risparmio, interesse, aumento %, valore reale, rate); 3) un <b>esempio</b> concreto per ogni argomento.</p></div><div class="note"><p class="nh">Come rispondere bene</p><p class="nt">1. Dai la <b>definizione</b>. 2. Spiega <b>perché</b>. 3. Aggiungi un <b>esempio</b> con i numeri.</p></div><div class="hl"><p class="nh">Allenati</p><p class="nt">Rifai i Kahoot delle lezioni e i calcoli «Prova tu» senza guardare le soluzioni.</p></div>
+<p class="foot">2C · Educazione civica · Lezione 3</p>
+</section>
+</div><div id="nav"></div>
+<script>
+const s=[...document.querySelectorAll('#stage>section')];let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));document.getElementById('nav').textContent=(i+1)+' / '+s.length+'  ·  ← → per scorrere';location.hash=i+1}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp','Backspace'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(s.length-1)});
+addEventListener('click',e=>go(e.clientX>innerWidth/3?i+1:i-1));addEventListener('resize',fit);
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
